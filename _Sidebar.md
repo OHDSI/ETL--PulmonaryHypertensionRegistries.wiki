@@ -13,7 +13,7 @@
 * [Visits and Observation period]()
     * [Study visits]()
     * [Hospitalizations]()
-    * [Observation period]
+    * [Observation period]()
 * [Study and Concomitant Medications]()
 * [Adverse events and other Conditions]()
 * [Medical History]()
