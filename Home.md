@@ -1,5 +1,3 @@
-# Welcome to the Pulmonary Hypertension Registries to OMOP CDM wiki!
-
 Pulmonary hypertension (PH) is a progressive and ultimately fatal disease. According to WHO, it is classified into five clinically diverse groups (WHO Groups I-V). This classification includes rare subgroups: pulmonary arterial hypertension (PAH) and chronic thromboembolic pulmonary hypertension (CTEPH) [[1](#1)].
 
 In PH, there are several recently completed and currently ongoing registries available in different formats. Among them, the SDTM appears to be the most common one. Registries are vital sources of information that can provide insight into the characteristics and longitudinal trends of a specific patient population [[2](#2), [3](#3)].
