@@ -1,4 +1,4 @@
-## PH-related term
+## PH-related terms
 
 
 ## MedDRA
