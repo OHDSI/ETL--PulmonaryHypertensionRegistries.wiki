@@ -1,3 +1,5 @@
+<!-- There are two ways for linking facts -->
+
 ## Fact Relationship Table
 
 

@@ -9,13 +9,18 @@ If you are starting building your harmonization project, we would recommend pick
 * it is not tremendously complicated to create a downgrade converter from v5.4 to v5.3 by using, for example, [views](https://en.wikipedia.org/wiki/View_(SQL))
 * if a source PH registry is multinational, v5.4 is handy since it has the country fields in the [location](https://ohdsi.github.io/CommonDataModel/cdm54.html#LOCATION) table
 
+<!-- ## Different sources
+A registry can be formed from different sources. Different CRF forms should be handled accordingly  -->
 
 ## Patient
+<!-- CDM is a patient-centric model. Race -->
 
-
+<!-- ## Negative events
+Events that have not been done or not occurred, etc. -->
 
 ## PH classification
-
+<!-- Clinical classification to SDTM classification and to SNOMED concepts that are used in the OMOP CDM -->
 
 
 ## Death
+<!-- Cause of death related to PH, why it is important -->
