@@ -4,7 +4,7 @@ First of all, the ultimate goal for a researcher is to get more robust conclusio
 
 However, it is difficult to merge data without losing information since each dataset has its original purpose, objectives, structure, and terminology. A logical solution to address this problem would be to store data in some standardized format.
 
-Moreover, data harmonization and federation have become a new paradigm for the analysis of health data and are considered as the future for research collaboration and real-world evidence generation in rare diseases. A successful example of such a federated data network is the [European Health Data Evidence Network (EHDEN)]((https://www.ehden.eu/), which adopted the OMOP CDM as a core data model.
+Moreover, data harmonization and federation have become a new paradigm for the analysis of health data and are considered as the future for research collaboration and real-world evidence generation in rare diseases. A successful example of such a federated data network is the [European Health Data Evidence Network (EHDEN)](https://www.ehden.eu/), which adopted the OMOP CDM as a core data model.
 
 Among the advantages of standardizing to the OMOP CDM are:
 * OMOP CDM is data agnostic, so users do not need to understand all database-specific schema details
