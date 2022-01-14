@@ -2,6 +2,8 @@
 * [Background](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Background)
 * [General Thoughts](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts)
     * [CDM version](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#cdm-version)
+    * [Multiple sources](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#multiple-sources)
+    * [Type concepts](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#type-concepts)
     * [Patient](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#patient)
     * [Negative and unknown events](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#negative-and-unknown-events)
     * [PH classification](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#ph-classification)

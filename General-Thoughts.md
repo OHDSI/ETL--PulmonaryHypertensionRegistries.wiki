@@ -9,12 +9,13 @@ If you are starting building your harmonization project, we would recommend pick
 * it is not tremendously complicated to create a downgrade converter from v5.4 to v5.3 by using, for example, [views](https://en.wikipedia.org/wiki/View_(SQL))
 * if a source PH registry is multinational, v5.4 is handy since it has the country fields in the [location](https://ohdsi.github.io/CommonDataModel/cdm54.html#LOCATION) table
 
-<!-- ## Different sources
-A registry sometimes can be formed from different sources. Different CRF forms should be handled accordingly  -->
+
+## Multiple sources
+Sometimes a registry is formed by several sources that come from different case report forms. In such cases, different CRF forms should be handled differently during ETL so that no peculiarity is missed.
 
 
-<!-- ## Type concepts
-[32809 - Case Report Form](https://athena.ohdsi.org/search-terms/terms/32809) -->
+## Type concepts
+Type concepts indicate the provenance of a record in the OMOP CDM. [32809 - Case Report Form](https://athena.ohdsi.org/search-terms/terms/32809) and [32879 - Registry](https://athena.ohdsi.org/search-terms/terms/32879) can be used as type concepts for registry data.   
 
 
 ## Patient
@@ -26,12 +27,14 @@ Among mandatory person attributes, year of birth should be of top priority. Howe
 
 We recommend substituting original un-mappable values with some generic ones for race and ethnicity. This will allow you to do some analysis based on source values rather than concept ids since the latter is 0. For example, one dataset can have 'Mixed' or 'Mixed race' as a value for the race, the other - '2 or more races', etc. This type of race is non-standard and thus cannot be populated in race_concept_id. In this case, it makes sense to substitute original values with one, let us say 'MIXED', and put it into race_source_value. This will allow you to pick all mixed raced patients out for analysis from all studies without writing complex regular expressions. In such a manner, 'OTHER' and 'UNSPECIFIED' categories for races and ethnicities can be created if it adds value for analysis.
 
-# Negative and unknown events
+
+## Negative and unknown events
 In clinical trials and registries, it is common to store 'negative' events that have not been done or have not occurred. However, it is not the case for the OMOP CDM. The CDM handles 'negative' events differently because of the observation period. If there is no record of an event during this time, this event has not happened. This statement, though, should not be extrapolated for 'negative' events outside of the observation period. Although such an approach is refined for observational studies, the CDM was initially created for. Sometimes it cannot satisfy the needs of researchers who work with registries and clinical trial data. Thankfully, the [Athena](https://athena.ohdsi.org/) concept set allows us to store 'negative' events if there is a strong use case for it.   
 
 All 'negative' events disregarding their source domains are stored in the Observation table. If there is a valid standard concept summarizing the absence of an event, then it should be used, i.e., 44811030 - No history of deep vein thrombosis, 45763681 - No history of depression, etc. If there is no such concept, the event itself is stored as value as concept id with the observation concept id among the following:  [40481925 - No history of clinical finding in subject](https://athena.ohdsi.org/search-terms/terms/40481925), [4166732 - No history of procedure](https://athena.ohdsi.org/search-terms/terms/4166732), or [4032324 - No history of](https://athena.ohdsi.org/search-terms/terms/4032324).  
 
 For 'Unknown' events, the idea proposed above is valid. Among Athena offerings for observation concept id the following concepts worth considering: [4270455 - Procedure status unknown](https://athena.ohdsi.org/search-terms/terms/4270455), [4287024 - Medical history unknown](https://athena.ohdsi.org/search-terms/terms/4287024).
+
 
 ## PH classification
 <!-- Clinical classification to SDTM classification and to SNOMED concepts that are used in the OMOP CDM -->
