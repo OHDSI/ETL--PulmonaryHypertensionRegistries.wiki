@@ -162,7 +162,7 @@ Group 4 - Chronic thromboembolic pulmonary hypertension (CTEPH)
 Group 5 - Pulmonary hypertension with unclear or multifactorial etiologies, including hematologic disorders (eg, myeloproliferative disorders), systemic disorders (eg, sarcoidosis, pulmonary Langerhans cell histiocytosis, lymphangioleiomyomatosis, neurofibromatosis, vasculitis), metabolic disorders (eg, glycogen storage disease, Gaucher disease, thyroid disorders), and miscellaneous conditions (eg, tumor obstruction, mediastinal fibrosis, chronic renal failure on dialysis).
 </p>
 <p>
-WSCC terms can not be fully mapped to the SNOMED terminology in 1-to-1 fashion due to differences in diagnosis representation (appendix 1). However, it doesn't create any real limitations in studies and may be solved by using the post-coordinated expressions in phenotyping or creation of new precoordinated Condition concepts.
+WSCC terms can not be fully mapped to the SNOMED terminology in 1-to-1 fashion due to differences in diagnosis representation (Appendix 1). However, it doesn't create any real limitations in studies and may be solved by using the post-coordinated expressions in phenotyping or creation of new precoordinated Condition concepts.
 </p>
 <p>
 The diagnosis of pulmonary hypertension is a complex issue in variety of data sources. Clinicians usually record the diagnosis in fashion that is not appropriate for subsequent analysis, thus mapping and harmonization steps are crutial.
@@ -306,7 +306,7 @@ Such peculiarities are important to be mentioned as they reflect internal discre
 The EHR is an alternative data source used in observational research. It mostly uses the International Classification of Disease (ICD) and its versions.
 </p>
 <p>
-Currently a variety of ICD versions, both chronological and regional, are <a href="https://athena.ohdsi.org/search-terms/terms?vocabulary=ICD10&vocabulary=ICD10CM&vocabulary=ICD10CN&vocabulary=ICD10GM&vocabulary=ICD9CM&vocabulary=CIM10&page=1&pageSize=15&query=">ingested into OMOP CDM</a>. The most common coding systems for EHR is ICD10 (ex-U.S. data) and ICD10CM (U.S data). The examples of codes, their descriptions and diagnostic entities reliable for the code with appropriate SNOMED targets are shown in appendix 3 and 4.
+Currently a variety of ICD versions, both chronological and regional, are <a href="https://athena.ohdsi.org/search-terms/terms?vocabulary=ICD10&vocabulary=ICD10CM&vocabulary=ICD10CN&vocabulary=ICD10GM&vocabulary=ICD9CM&vocabulary=CIM10&page=1&pageSize=15&query=">ingested into OMOP CDM</a>. The most common coding systems for EHR is ICD10 (ex-U.S. data) and ICD10CM (U.S data). The examples of codes, their descriptions and diagnostic entities reliable for the code with appropriate SNOMED targets are shown in Appendix 3 and 4.
 </p>
 <p>
 	The ICD terminology is less detailed than SNOMED or WSCC, but still a widely used option in the PH-related data sources.
@@ -348,7 +348,7 @@ Only a little number of source codes requires new concept creation to refelt the
 The SNOMED is the constantly evolving terminology with active collaborators ready to create new concepts based on the users demand. Thus, we expect that new revisions of WSCC will be covered by the SNOMED soon.
 </p>
 <p>
-Table 3 - Source PH terms to SNOMED mapping
+<strong>Table 3 - Source PH terms to SNOMED mapping</strong>
 </p>
 
 <table>
@@ -450,7 +450,7 @@ The coverage of the PH terms, used in the variety of the sources, by the OMOP St
 In order to store the grouping variable originating from the source (e.g., WHO Classification) we may recommend to map the source terms to the measurement_concept_id and specific value_as_concept_id in the LOINC vocabulary (Table  4). The approach still has some limitations as LOINC terms are identical to WHO Classification only, but it’s still a powerful method to ease the querying of patients.
 </p>
 <p>
-Table 4 - LOINC terms to be used for mapping of PH grouping variables
+<strong>Table 4 - LOINC terms to be used for mapping of PH grouping variables</strong>
 </p>
 
 <table>
@@ -1941,10 +1941,7 @@ OR concept to be added
 
 
 <p>
-
-</p>
-<p>
-<strong>Apendix 4 - ICD10CM representation and its mapping to SNOMED (move table to appendix)</strong>
+<strong>Appendix 4 - ICD10CM representation and its mapping to SNOMED</strong>
 </p>
 
 <table>
