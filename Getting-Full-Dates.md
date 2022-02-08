@@ -8,4 +8,14 @@ The main principle we recommend following is to keep an original date in the CDM
 
 Secondly, it is always good to follow instructions for dates imputation for the particular PH registry if they are available. They can be found in documentation like statistical analysis plans (SAPs), study protocols, etc.
 
+Thirdly, be consistent. If you aggregate data from multiple sources, you should apply the same logic and principles when imputing the same types of dates. For example, if you impute partial dates where only the year is available with June 30, you should not impute similar incomplete dates with, say, January 1 and so on. The same should be valid for dates within a dataset. Any logic for imputation should be well-grounded. Speaking about multiple sources, it is worth noting that often not all the sources can be trusted equally. This aspect should also be taken into account when working on dates imputation.
+
+Fourthly, there might be dependencies between the dates that should be considered, so the order of imputation does matter. For example, you may impute a procedure date with a visit date, so the visit date should be imputed first.
+
+Fifthly, the [KISS principle](https://en.wikipedia.org/wiki/KISS_principle) is well applicable to the imputation rules. Keeping them reasonably simple avoids unfounded assumptions and thus prevents misinterpretation of the data.
+
 Lastly, all the source documentation and tables should be carefully inspected to determine when any given event happened. For example, lots of patient information is captured at the baseline visit. In addition, there might be some relative time points, i.e., something happened since the last visit, etc. Moreover, each patient has several reference dates like date of birth, date when informed consent was signed, baseline visit, date of first PH diagnosis, date when the first dose of a study drug was administered, study termination date, date of death, etc. These dates should also form a ground for date imputation.
+
+## Examples
+
+Several examples of the imputation rules we used in our practice can be found in [the main repository](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/blob/9132247df188bf1357121af1f3b11ad118eb3e15/getting_full_dates/getting_full_dates.ipynb).
