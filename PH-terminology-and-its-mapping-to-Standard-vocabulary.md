@@ -321,10 +321,10 @@ The Systematized Nomenclature of Medicine clinical terms (<a href="https://www.s
 At glance, SNOMED and other PH terminologies have almost an identical set of concepts and attributes to address the diagnosis subtypes. But in fact the classification principles and, therefore, the hierarchical relationships between concepts make full matching impossible. Distinct SNOMED codes may be the ancestors for codes coming from distinct ancestry groups in other terminologies. Such discrepancies do not make any of the terminology improper, but reflect the differences in their origination and, therefore, require special methods of its utilization and analysis.
 </p>
 <p>
-The example of “Pulmonary hypertension due to interstitial lung disease” ancestry is shown on Picture 1.
+The example of “Pulmonary hypertension due to interstitial lung disease” ancestry is shown on Figure 1.
 </p>
 <p>
-Picture 1 - “Pulmonary hypertension due to interstitial lung disease” concept ans its hierarchical representation in SNOMED
+Figure 1 - “Pulmonary hypertension due to interstitial lung disease” concept ans its hierarchical representation in SNOMED
 </p>
 <h1>Mapping from PH registries to OMOP Standard vocabulary</h1>
 
@@ -1656,7 +1656,7 @@ OR concept to be added
    </td>
    <td>697903007 
    </td>
-   <td>697903007 Pulmonary arterial hypertension associated with connective tissue disease
+   <td>Pulmonary arterial hypertension associated with connective tissue disease
    </td>
    <td>The exact causation may be specified as Condition/Observation linked with fact_relationship
    </td>
@@ -1688,7 +1688,7 @@ OR concept to be added
    </td>
    <td>Pulmonary arterial hypertension associated with congenital heart disease
    </td>
-   <td>The exact causation may be specified as Condition/Observation linked with fact_relationship or by Extra CDM fields
+   <td>The exact causation may be specified as Condition/Observation linked with fact_relationship or by Extra OMOP fields
    </td>
   </tr>
   <tr>
@@ -1704,17 +1704,17 @@ OR concept to be added
   <tr>
    <td>1.5 PAH long-term responders to calcium channel blockers
    </td>
-   <td colspan="2" >Non covered in snomed
+   <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>May be stored in CDM as hierarchical parent + separate record in Condition/Observation
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
    </td>
   </tr>
   <tr>
    <td>1.6 PAH with overt features of venous/capillaries (PVOD/PCH) involvement
    </td>
-   <td colspan="2" >Non covered in snomed
+   <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>May be stored in CDM as hierarchical parent + separate record in Condition/Observation
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
    </td>
   </tr>
   <tr>
@@ -1740,17 +1740,17 @@ OR concept to be added
   <tr>
    <td>2.1 PH due to heart failure with preserved LVEF
    </td>
-   <td colspan="2" >Non covered in snomed
+   <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>May be stored in CDM as hierarchical parent + separate record in Condition/Observation
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
    </td>
   </tr>
   <tr>
    <td>2.2 PH due to heart failure with reduced LVEF
    </td>
-   <td colspan="2" >Non covered in snomed
+   <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>May be stored in CDM as hierarchical parent + separate record in Condition/Observation
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
    </td>
   </tr>
   <tr>
@@ -1766,9 +1766,9 @@ OR concept to be added
   <tr>
    <td>2.4 Congenital/acquired cardiovascular conditions leading to post-capillary PH
    </td>
-   <td colspan="2" >Non covered in snomed
+   <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>May be stored in CDM as hierarchical parent + separate record in Condition/Observation
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
    </td>
   </tr>
   <tr>
@@ -1784,17 +1784,17 @@ OR concept to be added
   <tr>
    <td>3.1 Obstructive lung disease
    </td>
-   <td colspan="2" >Non covered in snomed 
+   <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>May be stored in CDM as hierarchical parent + separate record in Condition/Observation
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
    </td>
   </tr>
   <tr>
    <td>3.2 Restrictive lung disease
    </td>
-   <td colspan="2" >Non covered in snomed 
+   <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>May be stored in CDM as hierarchical parent + separate record in Condition/Observation
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
    </td>
   </tr>
   <tr>
@@ -1810,7 +1810,7 @@ OR concept to be added
   <tr>
    <td>3.4 Hypoxia without lung disease
    </td>
-   <td colspan="2" >Non covered in snomed 
+   <td colspan="2" >Not covered by SNOMED
    </td>
    <td>To be stored as hierarchical parent 
    </td>
@@ -1854,7 +1854,7 @@ OR concept to be added
   <tr>
    <td><strong>5 PH with unclear and/or multifactorial mechanisms </strong>
    </td>
-   <td colspan="3" >Non covered in snomed 
+   <td colspan="3" >Not covered by SNOMED
    </td>
   </tr>
   <tr>
@@ -1870,23 +1870,23 @@ OR concept to be added
   <tr>
    <td>5.2 Systemic and metabolic disorders
    </td>
-   <td colspan="2" >Non covered in snomed 
+   <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>May be stored in CDM as hierarchical parent (generic) + separate record in Condition/Observation
+   <td>May be stored in OMOP as hierarchical parent (generic) + separate record in Condition/Observation
    </td>
   </tr>
   <tr>
    <td>5.3 Others
    </td>
-   <td colspan="3" >stored in CDM as hierarchical parent
+   <td colspan="3" >Stored in OMOP as hierarchical parent
    </td>
   </tr>
   <tr>
    <td>5.4 Complex congenital heart disease
    </td>
-   <td colspan="2" >Non covered in snomed 
+   <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>May be stored in CDM as hierarchical parent (generic) + separate record in Condition/Observation
+   <td>May be stored in OMOP as hierarchical parent (generic) + separate record in Condition/Observation
    </td>
   </tr>
 </table>
