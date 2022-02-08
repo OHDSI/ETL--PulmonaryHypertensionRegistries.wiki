@@ -32,3 +32,4 @@
     * [MedDRA](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Terminology-Mapping#meddra)
     * [WHODrug](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Terminology-Mapping#whodrug)
     * [Free text concepts](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Terminology-Mapping#free-text-concepts)
+    * [Drug class mapping](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Terminology-Mapping#drug-class-mapping)
