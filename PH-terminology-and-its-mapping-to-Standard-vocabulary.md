@@ -1,4 +1,3 @@
-
 <h1>Principles of clinical classification</h1>
 
 
@@ -466,7 +465,7 @@ Table 4 - LOINC terms to be used for mapping of PH grouping variables
    </td>
   </tr>
   <tr>
-   <td rowspan="5" >Pulmonary hypertension [Class]
+   <td rowspan="5" ><a href="https://athena.ohdsi.org/search-terms/terms/36031389">Pulmonary hypertension [Class]</a>
    </td>
    <td rowspan="5" >95932-0
    </td>
@@ -476,25 +475,25 @@ Table 4 - LOINC terms to be used for mapping of PH grouping variables
    </td>
   </tr>
   <tr>
-   <td>Group 2: Pulmonary Hypertension due to left heart disease
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/36032503">Group 2: Pulmonary Hypertension due to left heart disease</a>
    </td>
    <td>LA31115-1
    </td>
   </tr>
   <tr>
-   <td>Group 3: Pulmonary Hypertension due to chronic lung disease and hypoxemia
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/36032666">Group 3: Pulmonary Hypertension due to chronic lung disease and hypoxemia</a>
    </td>
    <td>LA31116-9
    </td>
   </tr>
   <tr>
-   <td>Group 4: Chronic Thromboembolic Pulmonary Hypertension (CTEPH)
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/36032554">Group 4: Chronic Thromboembolic Pulmonary Hypertension (CTEPH)</a>
    </td>
    <td>LA31117-7
    </td>
   </tr>
   <tr>
-   <td>Group 5: Pulmonary hypertension due to unclear multifactorial mechanisms
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/36032806">Group 5: Pulmonary hypertension due to unclear multifactorial mechanisms</a>
    </td>
    <td>LA31118-5
    </td>
@@ -502,14 +501,11 @@ Table 4 - LOINC terms to be used for mapping of PH grouping variables
 </table>
 
 
-<p>
+<h1>Appendix</h1>
 
-</p>
+
 <p>
-<strong>Appendix </strong>
-</p>
-<p>
-Appendix 1 - MedDRA PH codes and mapping to OMOP Standard terms
+<strong>Appendix 1 - MedDRA PH codes and mapping to OMOP Standard terms</strong>
 </p>
 
 <table>
@@ -1583,7 +1579,7 @@ Appendix 1 - MedDRA PH codes and mapping to OMOP Standard terms
 
 
 <p>
-Appendix 2 - WSCC Clinical PH diagnosis and its representation in SNOMED
+<strong>Appendix 2 - WSCC Clinical PH diagnosis and its representation in SNOMED</strong>
 </p>
 
 <table>
