@@ -1,4 +1,4 @@
-## Enrollment, Informed consent and study termination
+## Enrollment, informed consent and study termination
 <!-- Application Clinical Trials WG conventions -->
 
 ## Study eligibility
