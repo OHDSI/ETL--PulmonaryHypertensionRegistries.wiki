@@ -326,6 +326,8 @@ At glance, SNOMED and other PH terminologies have almost an identical set of con
 <p>
 The example of “Pulmonary hypertension due to interstitial lung disease” ancestry is shown on Figure 1.
 </p>
+[[images/ph_due_to_interstitial_lung_disease.jpg]]
+
 <p>
 <strong>Figure 1 - “Pulmonary hypertension due to interstitial lung disease” concept and its hierarchical representation in SNOMED</strong>
 </p>
