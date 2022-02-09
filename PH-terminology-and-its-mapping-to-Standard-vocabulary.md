@@ -507,9 +507,9 @@ In order to store the grouping variable originating from the source (e.gWHO Clas
 <h1>Appendix</h1>
 
 
-<p>
-<strong>Appendix 1 - MedDRA PH codes and mapping to OMOP Standard terms</strong>
-</p>
+<h2>Appendix 1 - MedDRA PH codes and mapping to OMOP Standard terms</h2>
+
+
 
 <table>
   <tr>
@@ -1395,9 +1395,9 @@ In order to store the grouping variable originating from the source (e.gWHO Clas
 </table>
 
 
-<p>
-<strong>Appendix 2 - WSCC Clinical PH diagnosis and its representation in SNOMED</strong>
-</p>
+<h2>Appendix 2 - WSCC Clinical PH diagnosis and its representation in SNOMED</h2>
+
+
 
 <table>
   <tr>
@@ -1717,9 +1717,9 @@ concept to be added
 </table>
 
 
-<p>
-<strong>Appendix 3 - ICD10 (WHO version) representation and its mapping to SNOMED</strong>
-</p>
+<h2>Appendix 3 - ICD10 (WHO version) representation and its mapping to SNOMED</h2>
+
+
 
 <table>
   <tr>
@@ -1765,9 +1765,9 @@ concept to be added
 </table>
 
 
-<p>
-<strong>Appendix 4 - ICD10CM representation and its mapping to SNOMED</strong>
-</p>
+<h2>Appendix 4 - ICD10CM representation and its mapping to SNOMED</h2>
+
+
 
 <table>
   <tr>
