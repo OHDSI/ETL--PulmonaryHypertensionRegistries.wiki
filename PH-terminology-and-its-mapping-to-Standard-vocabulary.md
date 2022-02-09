@@ -372,7 +372,7 @@ The SNOMED is the constantly evolving terminology with active collaborators read
    </td>
   </tr>
   <tr>
-   <td><strong>89155008</strong>
+   <td>89155008
    </td>
    <td><strong>Systemic sclerosis</strong>
    </td>
