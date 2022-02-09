@@ -162,7 +162,7 @@ Group 4 - Chronic thromboembolic pulmonary hypertension (CTEPH)
 Group 5 - Pulmonary hypertension with unclear or multifactorial etiologies, including hematologic disorders (eg, myeloproliferative disorders), systemic disorders (eg, sarcoidosis, pulmonary Langerhans cell histiocytosis, lymphangioleiomyomatosis, neurofibromatosis, vasculitis), metabolic disorders (eg, glycogen storage disease, Gaucher disease, thyroid disorders), and miscellaneous conditions (eg, tumor obstruction, mediastinal fibrosis, chronic renal failure on dialysis).
 </p>
 <p>
-WSCC terms can not be fully mapped to the SNOMED terminology in 1-to-1 fashion due to differences in diagnosis representation (Appendix 1). However, it doesn't create any real limitations in studies and may be solved by using the post-coordinated expressions in phenotyping or creation of new pre-coordinated Condition concepts.
+WSCC terms can not be fully mapped to the SNOMED terminology in 1-to-1 fashion due to differences in diagnosis representation (<a href="https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-terminology-and-its-mapping-to-Standard-vocabulary#appendix-1---meddra-ph-codes-and-mapping-to-omop-standard-terms">Appendix 1</a>). However, it doesn't create any real limitations in studies and may be solved by using the post-coordinated expressions in phenotyping or creation of new pre-coordinated Condition concepts.
 </p>
 <p>
 The diagnosis of pulmonary hypertension is a complex issue in a variety of data sources. Clinicians usually record the diagnosis in fashion that is not appropriate for subsequent analysis, thus mapping and harmonization steps are crucial.
@@ -171,7 +171,7 @@ The diagnosis of pulmonary hypertension is a complex issue in a variety of data 
 
 
 <p>
-The real world data (RWD) assets may use several ways to define PH diagnosis:
+The real world data (RWD) assets may have several ways to define PH diagnosis:
 </p>
 <ul>
 
@@ -291,7 +291,7 @@ Due to database design principles the source concept definition may be not a tri
 The Medical Dictionary for Regulatory Activities (<a href="https://www.meddra.org/">MedDRA</a>), hierarchically structured and licensed vocabulary, is also used in many sources. The structure of the vocabulary predisposes to only a limited number of codes to be exactly used in the RWD.
 </p>
 <p>
-We analyzed the MedDRA terminology, its utilization and cross vocabulary relationships based on <a href="https://www.meddra.org/news-and-events/news/snomed-ct-meddra-mappings-are-now-available">SNOMED-MedDRA initiative</a> mappings and mappings built during the current project. The mappings and MedDRA PH terms usage in the RWD are shown in the Appendix 1.
+We analyzed the MedDRA terminology, its utilization and cross vocabulary relationships based on <a href="https://www.meddra.org/news-and-events/news/snomed-ct-meddra-mappings-are-now-available">SNOMED-MedDRA initiative</a> mappings and mappings built during the current project. The mappings and MedDRA PH terms usage in the RWD are shown in the <a href="https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-terminology-and-its-mapping-to-Standard-vocabulary#appendix-1---meddra-ph-codes-and-mapping-to-omop-standard-terms">Appendix 2</a>.
 </p>
 <p>
 Based on our experience, not the entire collection of the MedDRA terms is used in the RWD (we found that it is only about ~28% (15/54) of codes). Outstanding codes are mapped to the SNOMED terms, mostly to the Pulmonary Hypertension axis. However, 15% (8/54) of MedDRA terms are not related to that. Only 11 codes of SNOMED were used to cover 31 MedDRA terms.
@@ -507,7 +507,329 @@ In order to store the grouping variable originating from the source (e.gWHO Clas
 <h1>Appendix</h1>
 
 
-<h2>Appendix 1 - MedDRA PH codes and mapping to OMOP Standard terms</h2>
+<h2>Appendix 1 - WSCC Clinical PH diagnosis and its representation in SNOMED</h2>
+
+
+
+<table>
+  <tr>
+   <td><strong>Source code description</strong>
+   </td>
+   <td><strong>SNOMED code</strong>
+   </td>
+   <td><strong>SNOMED description</strong>
+   </td>
+   <td><strong>Comment</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>1 PAH</strong>
+   </td>
+   <td colspan="3" >
+   </td>
+  </tr>
+  <tr>
+   <td>1.1 Idiopathic PAH
+   </td>
+   <td>697898008
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/44782560">Idiopathic pulmonary arterial hypertension</a>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>1.2 Heritable PAH
+   </td>
+   <td>697897003
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/44783618">Heritable pulmonary arterial hypertension</a>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td rowspan="3" >1.3 Drug- and toxin-induced PAH
+   </td>
+   <td>233945002
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/4121620">Pulmonary arterial hypertension induced by drug</a>
+   </td>
+   <td>The exact causation may be specified as Condition/Drug exposure linked with fact_relationship
+<p>
+<strong>OR</strong>
+<p>
+new concept to be added
+   </td>
+  </tr>
+  <tr>
+   <td colspan="3" ><strong>OR</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>	697901009
+   </td>
+   <td>Pulmonary arterial hypertension induced by toxin
+   </td>
+   <td>The exact causation may be specified as Condition/Drug exposure linked with fact_relationship
+<p>
+<strong>OR</strong>
+<p>
+new concept to be added
+   </td>
+  </tr>
+  <tr>
+   <td>1.4 PAH associated with:
+   </td>
+   <td colspan="3" >
+   </td>
+  </tr>
+  <tr>
+   <td>1.4.1 Connective tissue disease
+   </td>
+   <td>697903007 
+   </td>
+   <td>Pulmonary arterial hypertension associated with connective tissue disease
+   </td>
+   <td>The exact causation may be specified as Condition/Observation linked with fact_relationship
+   </td>
+  </tr>
+  <tr>
+   <td>1.4.2 HIV infection
+   </td>
+   <td>697904001
+   </td>
+   <td>Pulmonary arterial hypertension associated with HIV infection
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>1.4.3 Portal hypertension
+   </td>
+   <td>445237003
+   </td>
+   <td>Pulmonary arterial hypertension associated with portal hypertension
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>1.4.4 Congenital heart disease
+   </td>
+   <td>697905000
+   </td>
+   <td>Pulmonary arterial hypertension associated with congenital heart disease
+   </td>
+   <td>The exact causation may be specified as Condition/Observation linked with fact_relationship
+<p>
+<strong>OR</strong>
+<p>
+new concept to be added
+   </td>
+  </tr>
+  <tr>
+   <td>1.4.5 Schistosomiasis
+   </td>
+   <td>697907008
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/44783625">Pulmonary arterial hypertension associated with schistosomiasis</a>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>1.5 PAH long-term responders to calcium channel blockers
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
+   </td>
+  </tr>
+  <tr>
+   <td>1.6 PAH with overt features of venous/capillaries (PVOD/PCH) involvement
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
+   </td>
+  </tr>
+  <tr>
+   <td>1.7 Persistent PH of the newborn syndrome
+   </td>
+   <td>233815004
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/4121462">Persistent pulmonary hypertension of the newborn</a>
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>2 PH due to left heart disease</strong>
+   </td>
+   <td>472790001	
+   </td>
+   <td>Pulmonary hypertension due to left heart disease
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>2.1 PH due to heart failure with preserved LVEF
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
+   </td>
+  </tr>
+  <tr>
+   <td>2.2 PH due to heart failure with reduced LVEF
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
+   </td>
+  </tr>
+  <tr>
+   <td>2.3 Valvular heart disease
+   </td>
+   <td>697927009
+   </td>
+   <td>Pulmonary hypertension due to left-sided valvular heart disease
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>2.4 Congenital/acquired cardiovascular conditions leading to post-capillary PH
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
+   </td>
+  </tr>
+  <tr>
+   <td><strong>3 PH due to lung disease and/or hypox</strong>ia
+   </td>
+   <td>	697910001	
+   </td>
+   <td>Pulmonary hypertension due to lung disease and/or hypoxia
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>3.1 Obstructive lung disease
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
+   </td>
+  </tr>
+  <tr>
+   <td>3.2 Restrictive lung disease
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
+   </td>
+  </tr>
+  <tr>
+   <td>3.3 Other lung disease with mixed restrictive/obstructive pattern
+   </td>
+   <td>697913004
+   </td>
+   <td>Pulmonary hypertension due to pulmonary disease with mixed restrictive and obstructive pattern
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>3.4 Hypoxia without lung disease
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>To be stored as hierarchical parent
+   </td>
+  </tr>
+  <tr>
+   <td>3.5 Developmental lung disorders
+   </td>
+   <td>697916007
+   </td>
+   <td>Pulmonary hypertension due to developmental abnormality of the lung
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>4 PH due to pulmonary artery obstructions</strong>
+   </td>
+   <td colspan="3" >Not covered by SNOMED
+   </td>
+  </tr>
+  <tr>
+   <td>4.1 Chronic thromboembolic PH
+   </td>
+   <td>233947005
+   </td>
+   <td>Chronic thromboembolic pulmonary hypertension
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>4.2 Other pulmonary artery obstructions
+   </td>
+   <td>233946001
+   </td>
+   <td>Large vessel pulmonary hypertension
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td><strong>5 PH with unclear and/or multifactorial mechanisms </strong>
+   </td>
+   <td colspan="3" >Not covered by SNOMED
+   </td>
+  </tr>
+  <tr>
+   <td>5.1 Hematologic disorders
+   </td>
+   <td>697917003
+   </td>
+   <td>Pulmonary hypertension due to hematological disorder
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>5.2 Systemic and metabolic disorders
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>May be stored in OMOP as hierarchical parent (generic) + separate record in Condition/Observation
+   </td>
+  </tr>
+  <tr>
+   <td>5.3 Others
+   </td>
+   <td colspan="3" >Stored in OMOP as hierarchical parent
+   </td>
+  </tr>
+  <tr>
+   <td>5.4 Complex congenital heart disease
+   </td>
+   <td colspan="2" >Not covered by SNOMED
+   </td>
+   <td>May be stored in OMOP as hierarchical parent (generic) + separate record in Condition/Observation
+   </td>
+  </tr>
+</table>
+
+
+<h2>Appendix 2 - MedDRA PH codes and mapping to OMOP Standard terms</h2>
 
 
 
@@ -1390,328 +1712,6 @@ In order to store the grouping variable originating from the source (e.gWHO Clas
    <td>
    </td>
    <td>
-   </td>
-  </tr>
-</table>
-
-
-<h2>Appendix 2 - WSCC Clinical PH diagnosis and its representation in SNOMED</h2>
-
-
-
-<table>
-  <tr>
-   <td><strong>Source code description</strong>
-   </td>
-   <td><strong>SNOMED code</strong>
-   </td>
-   <td><strong>SNOMED description</strong>
-   </td>
-   <td><strong>Comment</strong>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>1 PAH</strong>
-   </td>
-   <td colspan="3" >
-   </td>
-  </tr>
-  <tr>
-   <td>1.1 Idiopathic PAH
-   </td>
-   <td>697898008
-   </td>
-   <td><a href="https://athena.ohdsi.org/search-terms/terms/44782560">Idiopathic pulmonary arterial hypertension</a>
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>1.2 Heritable PAH
-   </td>
-   <td>697897003
-   </td>
-   <td><a href="https://athena.ohdsi.org/search-terms/terms/44783618">Heritable pulmonary arterial hypertension</a>
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td rowspan="3" >1.3 Drug- and toxin-induced PAH
-   </td>
-   <td>233945002
-   </td>
-   <td><a href="https://athena.ohdsi.org/search-terms/terms/4121620">Pulmonary arterial hypertension induced by drug</a>
-   </td>
-   <td>The exact causation may be specified as Condition/Drug exposure linked with fact_relationship
-<p>
-OR
-<p>
-concept to be added
-   </td>
-  </tr>
-  <tr>
-   <td colspan="3" >OR
-   </td>
-  </tr>
-  <tr>
-   <td>	697901009
-   </td>
-   <td>Pulmonary arterial hypertension induced by toxin
-   </td>
-   <td>The exact causation may be specified as Condition/Drug exposure linked with fact_relationship
-<p>
-OR
-<p>
-concept to be added
-   </td>
-  </tr>
-  <tr>
-   <td>1.4 PAH associated with:
-   </td>
-   <td colspan="3" >
-   </td>
-  </tr>
-  <tr>
-   <td>1.4.1 Connective tissue disease
-   </td>
-   <td>697903007 
-   </td>
-   <td>Pulmonary arterial hypertension associated with connective tissue disease
-   </td>
-   <td>The exact causation may be specified as Condition/Observation linked with fact_relationship
-   </td>
-  </tr>
-  <tr>
-   <td>1.4.2 HIV infection
-   </td>
-   <td>697904001
-   </td>
-   <td>Pulmonary arterial hypertension associated with HIV infection
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>1.4.3 Portal hypertension
-   </td>
-   <td>445237003
-   </td>
-   <td>Pulmonary arterial hypertension associated with portal hypertension
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>1.4.4 Congenital heart disease
-   </td>
-   <td>697905000
-   </td>
-   <td>Pulmonary arterial hypertension associated with congenital heart disease
-   </td>
-   <td>The exact causation may be specified as Condition/Observation linked with fact_relationship
-<p>
-OR
-<p>
-concept to be added
-   </td>
-  </tr>
-  <tr>
-   <td>1.4.5 Schistosomiasis
-   </td>
-   <td>697907008
-   </td>
-   <td><a href="https://athena.ohdsi.org/search-terms/terms/44783625">Pulmonary arterial hypertension associated with schistosomiasis</a>
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>1.5 PAH long-term responders to calcium channel blockers
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
-   </td>
-  </tr>
-  <tr>
-   <td>1.6 PAH with overt features of venous/capillaries (PVOD/PCH) involvement
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
-   </td>
-  </tr>
-  <tr>
-   <td>1.7 Persistent PH of the newborn syndrome
-   </td>
-   <td>233815004
-   </td>
-   <td><a href="https://athena.ohdsi.org/search-terms/terms/4121462">Persistent pulmonary hypertension of the newborn</a>
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>2 PH due to left heart disease</strong>
-   </td>
-   <td>472790001	
-   </td>
-   <td>Pulmonary hypertension due to left heart disease
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>2.1 PH due to heart failure with preserved LVEF
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
-   </td>
-  </tr>
-  <tr>
-   <td>2.2 PH due to heart failure with reduced LVEF
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
-   </td>
-  </tr>
-  <tr>
-   <td>2.3 Valvular heart disease
-   </td>
-   <td>697927009
-   </td>
-   <td>Pulmonary hypertension due to left-sided valvular heart disease
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>2.4 Congenital/acquired cardiovascular conditions leading to post-capillary PH
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
-   </td>
-  </tr>
-  <tr>
-   <td><strong>3 PH due to lung disease and/or hypox</strong>ia
-   </td>
-   <td>	697910001	
-   </td>
-   <td>Pulmonary hypertension due to lung disease and/or hypoxia
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>3.1 Obstructive lung disease
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
-   </td>
-  </tr>
-  <tr>
-   <td>3.2 Restrictive lung disease
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
-   </td>
-  </tr>
-  <tr>
-   <td>3.3 Other lung disease with mixed restrictive/obstructive pattern
-   </td>
-   <td>697913004
-   </td>
-   <td>Pulmonary hypertension due to pulmonary disease with mixed restrictive and obstructive pattern
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>3.4 Hypoxia without lung disease
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>To be stored as hierarchical parent
-   </td>
-  </tr>
-  <tr>
-   <td>3.5 Developmental lung disorders
-   </td>
-   <td>697916007
-   </td>
-   <td>Pulmonary hypertension due to developmental abnormality of the lung
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>4 PH due to pulmonary artery obstructions</strong>
-   </td>
-   <td colspan="3" >Group not covered
-   </td>
-  </tr>
-  <tr>
-   <td>4.1 Chronic thromboembolic PH
-   </td>
-   <td>233947005
-   </td>
-   <td>Chronic thromboembolic pulmonary hypertension
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>4.2 Other pulmonary artery obstructions
-   </td>
-   <td>233946001
-   </td>
-   <td>Large vessel pulmonary hypertension
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td><strong>5 PH with unclear and/or multifactorial mechanisms </strong>
-   </td>
-   <td colspan="3" >Not covered by SNOMED
-   </td>
-  </tr>
-  <tr>
-   <td>5.1 Hematologic disorders
-   </td>
-   <td>697917003
-   </td>
-   <td>Pulmonary hypertension due to hematological disorder
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
-   <td>5.2 Systemic and metabolic disorders
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>May be stored in OMOP as hierarchical parent (generic) + separate record in Condition/Observation
-   </td>
-  </tr>
-  <tr>
-   <td>5.3 Others
-   </td>
-   <td colspan="3" >Stored in OMOP as hierarchical parent
-   </td>
-  </tr>
-  <tr>
-   <td>5.4 Complex congenital heart disease
-   </td>
-   <td colspan="2" >Not covered by SNOMED
-   </td>
-   <td>May be stored in OMOP as hierarchical parent (generic) + separate record in Condition/Observation
    </td>
   </tr>
 </table>
