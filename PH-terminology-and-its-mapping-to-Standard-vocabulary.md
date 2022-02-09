@@ -8,7 +8,7 @@ The course of pulmonary hypertension (PH) makes physicians underestimate its rea
 The most common and explicit terminology which is used by clinicians in guidance and management of patients with PH is the World Symposium on Pulmonary Hypertension Clinical Classification (WSCC) [<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6584967/">link</a>]. There are 5 specific groups in which entities are organized according to pathogenesis and practical relevance (Table 1).
 </p>
 <p>
-<strong>Table 1 - Clinical classification of pulmonary hypertension (6th World Symposium on Pulmonary Hypertension, February 2018).</strong>
+<strong>Table 1 - Clinical classification of pulmonary hypertension (6th World Symposium on Pulmonary Hypertension, February 2018)</strong>
 </p>
 
 <table>
@@ -162,12 +162,12 @@ Group 4 - Chronic thromboembolic pulmonary hypertension (CTEPH)
 Group 5 - Pulmonary hypertension with unclear or multifactorial etiologies, including hematologic disorders (eg, myeloproliferative disorders), systemic disorders (eg, sarcoidosis, pulmonary Langerhans cell histiocytosis, lymphangioleiomyomatosis, neurofibromatosis, vasculitis), metabolic disorders (eg, glycogen storage disease, Gaucher disease, thyroid disorders), and miscellaneous conditions (eg, tumor obstruction, mediastinal fibrosis, chronic renal failure on dialysis).
 </p>
 <p>
-WSCC terms can not be fully mapped to the SNOMED terminology in 1-to-1 fashion due to differences in diagnosis representation (Appendix 1). However, it doesn't create any real limitations in studies and may be solved by using the post-coordinated expressions in phenotyping or creation of new precoordinated Condition concepts.
+WSCC terms can not be fully mapped to the SNOMED terminology in 1-to-1 fashion due to differences in diagnosis representation (Appendix 1). However, it doesn't create any real limitations in studies and may be solved by using the post-coordinated expressions in phenotyping or creation of new pre-coordinated Condition concepts.
 </p>
 <p>
-The diagnosis of pulmonary hypertension is a complex issue in variety of data sources. Clinicians usually record the diagnosis in fashion that is not appropriate for subsequent analysis, thus mapping and harmonization steps are crutial.
+The diagnosis of pulmonary hypertension is a complex issue in a variety of data sources. Clinicians usually record the diagnosis in fashion that is not appropriate for subsequent analysis, thus mapping and harmonization steps are crucial.
 </p>
-<h1>Data representation in PH rigitries </h1>
+<h1>Data representation in PH registries</h1>
 
 
 <p>
@@ -187,7 +187,7 @@ The real world data (RWD) assets may use several ways to define PH diagnosis:
 Due to database design principles the source concept definition may be not a trivial task. Sometimes source_code and source_code_descrition may be only defined as a concatenation of different dependent variables or fields (Table 2).
 </p>
 <p>
-<strong>Table 2 - PH terms source representation examples</strong>
+<strong>Table 2 - PH source terms representation examples</strong>
 </p>
 
 <table>
@@ -306,16 +306,19 @@ Such peculiarities are important to be mentioned as they reflect internal discre
 The EHR is an alternative data source used in observational research. It mostly uses the International Classification of Disease (ICD) and its versions.
 </p>
 <p>
-Currently a variety of ICD versions, both chronological and regional, are <a href="https://athena.ohdsi.org/search-terms/terms?vocabulary=ICD10&vocabulary=ICD10CM&vocabulary=ICD10CN&vocabulary=ICD10GM&vocabulary=ICD9CM&vocabulary=CIM10&page=1&pageSize=15&query=">ingested into OMOP CDM</a>. The most common coding systems for EHR is ICD10 (ex-U.S. data) and ICD10CM (U.S data). The examples of codes, their descriptions and diagnostic entities reliable for the code with appropriate SNOMED targets are shown in Appendix 3 and 4.
+Currently a variety of ICD versions, both chronological and regional, are <a href="https://athena.ohdsi.org/search-terms/terms?vocabulary=ICD10&vocabulary=ICD10CM&vocabulary=ICD10CN&vocabulary=ICD10GM&vocabulary=ICD9CM&vocabulary=CIM10&page=1&pageSize=15&query=">ingested into OMOP CDM</a>. The most common coding systems for EHR are ICD10 (ex-U.S. data) and ICD10CM (U.S data). The examples of codes, their descriptions and diagnostic entities reliable for the code with appropriate SNOMED targets are shown in Appendixes 3 and 4.
 </p>
 <p>
 	The ICD terminology is less detailed than SNOMED or WSCC, but still a widely used option in the PH-related data sources.
+</p>
+<p>
+<strong>		</strong>
 </p>
 <h1>SNOMED terminology representation</h1>
 
 
 <p>
-The Systematized Nomenclature of Medicine clinical terms (<a href="https://www.snomed.org/">SNOMED CT</a>) is a an OMOP CDM standard to track the condition dynamics. SNOMED terminology has a very explicit set of precoordinated concepts covering PH condition and its subtypes.
+The Systematized Nomenclature of Medicine clinical terms (<a href="https://www.snomed.org/">SNOMED CT</a>) is a an OMOP CDM standard to track the condition dynamics. SNOMED terminology has a very explicit set of pre-coordinated concepts covering PH condition and its subtypes.
 </p>
 <p>
 At glance, SNOMED and other PH terminologies have almost an identical set of concepts and attributes to address the diagnosis subtypes. But in fact the classification principles and, therefore, the hierarchical relationships between concepts make full matching impossible. Distinct SNOMED codes may be the ancestors for codes coming from distinct ancestry groups in other terminologies. Such discrepancies do not make any of the terminology improper, but reflect the differences in their origination and, therefore, require special methods of its utilization and analysis.
@@ -324,16 +327,16 @@ At glance, SNOMED and other PH terminologies have almost an identical set of con
 The example of “Pulmonary hypertension due to interstitial lung disease” ancestry is shown on Figure 1.
 </p>
 <p>
-Figure 1 - “Pulmonary hypertension due to interstitial lung disease” concept ans its hierarchical representation in SNOMED
+<strong>Figure 1 - “Pulmonary hypertension due to interstitial lung disease” concept and its hierarchical representation in SNOMED</strong>
 </p>
 <h1>Mapping from PH registries to OMOP Standard vocabulary</h1>
 
 
 <p>
-We’ve figured out that in some cases, PH registry sources give more detailed diagnosis compared to Sandard vocabulary. The SNOMED terminology, being the OMOP Standard, is still an acceptable option to represent the semantics of these source codes. Even if precoordinated terms are missing, the information still can be preserved in the postcoordinated way as 1-to-many mapping (table 3, row 1).
+We’ve figured out that in some cases, PH registry sources give more detailed diagnosis compared to Standard vocabulary. The SNOMED terminology, being the OMOP Standard, is still an acceptable option to represent the semantics of these source codes. Even if pre-coordinated terms are missing, the information still can be preserved in the post-coordinated way as 1-to-many mapping (table 3, row 1).
 </p>
 <p>
-Only a little number of source codes requires new concept creation to refelt their full granularity. They have some overlapping features such as “and/or” discriminator in their names, a well known data standards naming issue. The codes we recommend to be created as the OMOP Extension terms:
+Only a little number of source codes requires new concept creation to reflect their full granularity. They have some overlapping features such as “and/or” discriminator in their names, a well known data standards naming issue. The codes we recommend to be created as the OMOP Extension terms:
 </p>
 <ul>
 
@@ -353,11 +356,11 @@ The SNOMED is the constantly evolving terminology with active collaborators read
 
 <table>
   <tr>
-   <td colspan="2" ><strong>source_code_description</strong>
+   <td colspan="2" ><strong>Source code description</strong>
    </td>
-   <td><strong>snomed_code</strong>
+   <td><strong>SNOMED code</strong>
    </td>
-   <td><strong>snomed_name</strong>
+   <td><strong>SNOMED description</strong>
    </td>
   </tr>
   <tr>
@@ -379,7 +382,7 @@ The SNOMED is the constantly evolving terminology with active collaborators read
    </td>
    <td>697899000
    </td>
-   <td>Heritable pulmonary arterial hypertension due <strong>to BMPR2 mutation	</strong>
+   <td>Heritable pulmonary arterial hypertension due <strong>to BMPR2 mutation</strong>
    </td>
   </tr>
   <tr>
@@ -409,7 +412,7 @@ The SNOMED is the constantly evolving terminology with active collaborators read
   <tr>
    <td colspan="2" >PULMONARY HYPERTENSION DUE TO LUNG DISEASES AND/OR HYPOXIA|INTERSTITIAL LUNG DISEASE
    </td>
-   <td>697912009	
+   <td>697912009
    </td>
    <td>Pulmonary hypertension due to interstitial lung disease
    </td>
@@ -425,7 +428,7 @@ The SNOMED is the constantly evolving terminology with active collaborators read
   <tr>
    <td colspan="2" >PULMONARY ARTERIAL HYPERTENSION|PAH ASSOCIATED WITH...||PORTAL HYPERTENSION
    </td>
-   <td>445237003	
+   <td>445237003
    </td>
    <td>Pulmonary arterial hypertension associated with portal hypertension
    </td>
@@ -437,7 +440,7 @@ The SNOMED is the constantly evolving terminology with active collaborators read
 
 
 <p>
-The coverage of the PH terms, used in the variety of the sources, by the OMOP Standard vocabulary is around 80% (1-to-1 match). The remaining terms can be mapped in 1-to-many fashion that doesn’t substaintially affect cohort building in OMOP. The coverage still may be improved, by creating new concepts and/or using data modeling strategies as:
+The coverage of the PH terms, used in the variety of the sources, by the OMOP Standard vocabulary is around 80% (1-to-1 match). The remaining terms can be mapped in 1-to-many fashion that doesn’t substantially affect cohort building in OMOP. The coverage still may be improved, by creating new concepts and/or using data modeling strategies as:
 </p>
 <ul>
 
@@ -447,7 +450,7 @@ The coverage of the PH terms, used in the variety of the sources, by the OMOP St
 </li>
 </ul>
 <p>
-In order to store the grouping variable originating from the source (e.g., WHO Classification) we may recommend to map the source terms to the measurement_concept_id and specific value_as_concept_id in the LOINC vocabulary (Table  4). The approach still has some limitations as LOINC terms are identical to WHO Classification only, but it’s still a powerful method to ease the querying of patients.
+In order to store the grouping variable originating from the source (e.gWHO Classification) we may recommend to map the source terms to the measurement_concept_id and specific value_as_concept_id in the LOINC vocabulary (Table 4). The approach still has some limitations as LOINC terms are identical to WHO Classification only, but it’s still a powerful method to ease the querying of patients.
 </p>
 <p>
 <strong>Table 4 - LOINC terms to be used for mapping of PH grouping variables</strong>
@@ -455,13 +458,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
 
 <table>
   <tr>
-   <td>LOINC EVENT name
+   <td><strong>LOINC event description</strong>
    </td>
-   <td>LOINC EVENT code
+   <td><strong>LOINC event code</strong>
    </td>
-   <td>LOINC VALUE name
+   <td><strong>LOINC value description</strong>
    </td>
-   <td>LOINC VALUE code
+   <td><strong>LOINC value code</strong>
    </td>
   </tr>
   <tr>
@@ -512,13 +515,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
   <tr>
    <td><strong>MedDRA code</strong>
    </td>
-   <td><strong>MedDRA name</strong>
+   <td><strong>MedDRA description</strong>
    </td>
    <td><strong>MedDRA class</strong>
    </td>
    <td><strong>SNOMED code</strong>
    </td>
-   <td><strong>SNOMED name</strong>
+   <td><strong>SNOMED description</strong>
    </td>
    <td><strong>PH branch in SNOMED</strong>
    </td>
@@ -526,17 +529,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10037402</p>
-
+   <td>10037402
    </td>
    <td>Pulmonary hypertension aggravated
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-10964002</p>
-
+   <td>10964002
    </td>
    <td>Progressive pulmonary hypertension
    </td>
@@ -546,17 +545,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10048383</p>
-
+   <td>10048383
    </td>
    <td>Hypertension pulmonary aggravated
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-10964002</p>
-
+   <td>10964002
    </td>
    <td>Progressive pulmonary hypertension
    </td>
@@ -566,17 +561,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10064911</p>
-
+   <td>10064911
    </td>
    <td>Pulmonary arterial hypertension
    </td>
    <td>PT
    </td>
-   <td><p style="text-align: right">
-11399002</p>
-
+   <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
    </td>
@@ -586,17 +577,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10077729</p>
-
+   <td>10077729
    </td>
    <td>Pulmonary arterial hypertension WHO functional class III
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-11399002</p>
-
+   <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
    </td>
@@ -606,17 +593,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10077730</p>
-
+   <td>10077730
    </td>
    <td>Pulmonary arterial hypertension WHO functional class IV
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-11399002</p>
-
+   <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
    </td>
@@ -626,17 +609,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10077732</p>
-
+   <td>10077732
    </td>
    <td>Pulmonary hypertension WHO functional class II
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-11399002</p>
-
+   <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
    </td>
@@ -646,17 +625,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10077739</p>
-
+   <td>10077739
    </td>
    <td>Pulmonary arterial hypertension WHO functional class I
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-11399002</p>
-
+   <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
    </td>
@@ -666,17 +641,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10077740</p>
-
+   <td>10077740
    </td>
    <td>Pulmonary arterial hypertension WHO functional class II
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-11399002</p>
-
+   <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
    </td>
@@ -686,17 +657,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10020787</p>
-
+   <td>10020787
    </td>
    <td>Hypertension pulmonary
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-70995007</p>
-
+   <td>70995007
    </td>
    <td>Pulmonary hypertension
    </td>
@@ -706,17 +673,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10037400</p>
-
+   <td>10037400
    </td>
    <td>Pulmonary hypertension
    </td>
    <td>PT
    </td>
-   <td><p style="text-align: right">
-70995007</p>
-
+   <td>70995007
    </td>
    <td>Pulmonary hypertension
    </td>
@@ -726,17 +689,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10037403</p>
-
+   <td>10037403
    </td>
    <td>Pulmonary hypertension NOS
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-70995007</p>
-
+   <td>70995007
    </td>
    <td>Pulmonary hypertension
    </td>
@@ -746,17 +705,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10037404</p>
-
+   <td>10037404
    </td>
    <td>Pulmonary hypertension NOS aggravated
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-70995007</p>
-
+   <td>70995007
    </td>
    <td>Pulmonary hypertension
    </td>
@@ -766,17 +721,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10077731</p>
-
+   <td>10077731
    </td>
    <td>Pulmonary hypertension WHO functional class I
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-70995007</p>
-
+   <td>70995007
    </td>
    <td>Pulmonary hypertension
    </td>
@@ -786,17 +737,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10077733</p>
-
+   <td>10077733
    </td>
    <td>Pulmonary hypertension WHO functional class III
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-70995007</p>
-
+   <td>70995007
    </td>
    <td>Pulmonary hypertension
    </td>
@@ -806,17 +753,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10077734</p>
-
+   <td>10077734
    </td>
    <td>Pulmonary hypertension WHO functional class IV
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-70995007</p>
-
+   <td>70995007
    </td>
    <td>Pulmonary hypertension
    </td>
@@ -826,17 +769,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10037406</p>
-
+   <td>10037406
    </td>
    <td>Pulmonary hypertension secondary
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-88223008</p>
-
+   <td>88223008
    </td>
    <td>Secondary pulmonary hypertension
    </td>
@@ -846,17 +785,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10074272</p>
-
+   <td>10074272
    </td>
    <td>Secondary pulmonary arterial hypertension
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-88223008</p>
-
+   <td>88223008
    </td>
    <td>Secondary pulmonary hypertension
    </td>
@@ -866,17 +801,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10053592</p>
-
+   <td>10053592
    </td>
    <td>Newborn persistent pulmonary hypertension
    </td>
    <td>PT
    </td>
-   <td><p style="text-align: right">
-233815004</p>
-
+   <td>233815004
    </td>
    <td>Persistent pulmonary hypertension of the newborn
    </td>
@@ -886,17 +817,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10082195</p>
-
+   <td>10082195
    </td>
    <td>Persistent pulmonary hypertension of the newborn
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-233815004</p>
-
+   <td>233815004
    </td>
    <td>Persistent pulmonary hypertension of the newborn
    </td>
@@ -906,17 +833,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10068739</p>
-
+   <td>10068739
    </td>
    <td>Chronic thromboembolic pulmonary hypertension
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-233947005</p>
-
+   <td>233947005
    </td>
    <td>Chronic thromboembolic pulmonary hypertension
    </td>
@@ -926,17 +849,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10068740</p>
-
+   <td>10068740
    </td>
    <td>CTEPH
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-233947005</p>
-
+   <td>233947005
    </td>
    <td>Chronic thromboembolic pulmonary hypertension
    </td>
@@ -946,17 +865,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10067281</p>
-
+   <td>10067281
    </td>
    <td>Portopulmonary hypertension
    </td>
    <td>PT
    </td>
-   <td><p style="text-align: right">
-445237003</p>
-
+   <td>445237003
    </td>
    <td>Pulmonary arterial hypertension associated with portal hypertension
    </td>
@@ -966,17 +881,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10058554</p>
-
+   <td>10058554
    </td>
    <td>Eisenmenger's syndrome
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-445928005</p>
-
+   <td>445928005
    </td>
    <td>Eisenmenger's syndrome
    </td>
@@ -986,17 +897,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10064910</p>
-
+   <td>10064910
    </td>
    <td>Familial (FPAH)
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-697897003</p>
-
+   <td>697897003
    </td>
    <td>Heritable pulmonary arterial hypertension
    </td>
@@ -1006,17 +913,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10065152</p>
-
+   <td>10065152
    </td>
    <td>Familial pulmonary arterial hypertension
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-697897003</p>
-
+   <td>697897003
    </td>
    <td>Heritable pulmonary arterial hypertension
    </td>
@@ -1026,17 +929,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10036727</p>
-
+   <td>10036727
    </td>
    <td>Primary pulmonary hypertension
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-697898008</p>
-
+   <td>697898008
    </td>
    <td>Idiopathic pulmonary arterial hypertension
    </td>
@@ -1046,17 +945,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10037405</p>
-
+   <td>10037405
    </td>
    <td>Pulmonary hypertension primary
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-697898008</p>
-
+   <td>697898008
    </td>
    <td>Idiopathic pulmonary arterial hypertension
    </td>
@@ -1066,17 +961,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10064909</p>
-
+   <td>10064909
    </td>
    <td>Idiopathic (IPAH)
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-697898008</p>
-
+   <td>697898008
    </td>
    <td>Idiopathic pulmonary arterial hypertension
    </td>
@@ -1086,17 +977,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10065151</p>
-
+   <td>10065151
    </td>
    <td>Idiopathic pulmonary arterial hypertension
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-697898008</p>
-
+   <td>697898008
    </td>
    <td>Idiopathic pulmonary arterial hypertension
    </td>
@@ -1106,17 +993,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10064908</p>
-
+   <td>10064908
    </td>
    <td>Associated with (APAH)
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-697902002</p>
-
+   <td>697902002
    </td>
    <td>Associated pulmonary arterial hypertension
    </td>
@@ -1126,17 +1009,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10065150</p>
-
+   <td>10065150
    </td>
    <td>Associated with pulmonary arterial hypertension
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-697902002</p>
-
+   <td>697902002
    </td>
    <td>Associated pulmonary arterial hypertension
    </td>
@@ -1146,17 +1025,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10000697</p>
-
+   <td>10000697
    </td>
    <td>Acute cor pulmonale
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-49584005</p>
-
+   <td>49584005
    </td>
    <td>Acute cor pulmonale
    </td>
@@ -1166,17 +1041,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10010969</p>
-
+   <td>10010969
    </td>
    <td>Cor pulmonale acute
    </td>
    <td>PT
    </td>
-   <td><p style="text-align: right">
-49584005</p>
-
+   <td>49584005
    </td>
    <td>Acute cor pulmonale
    </td>
@@ -1186,17 +1057,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10008851</p>
-
+   <td>10008851
    </td>
    <td>Chronic cor pulmonale
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-79955004</p>
-
+   <td>79955004
    </td>
    <td>Chronic cor pulmonale
    </td>
@@ -1206,17 +1073,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10010970</p>
-
+   <td>10010970
    </td>
    <td>Cor pulmonale chronic
    </td>
    <td>PT
    </td>
-   <td><p style="text-align: right">
-79955004</p>
-
+   <td>79955004
    </td>
    <td>Chronic cor pulmonale
    </td>
@@ -1226,17 +1089,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10010968</p>
-
+   <td>10010968
    </td>
    <td>Cor pulmonale
    </td>
    <td>PT
    </td>
-   <td><p style="text-align: right">
-83291003</p>
-
+   <td>83291003
    </td>
    <td>Cor pulmonale
    </td>
@@ -1246,17 +1105,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10009112</p>
-
+   <td>10009112
    </td>
    <td>Chronic pulmonary heart disease
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-87837008</p>
-
+   <td>87837008
    </td>
    <td>Chronic pulmonary heart disease
    </td>
@@ -1266,17 +1121,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10009113</p>
-
+   <td>10009113
    </td>
    <td>Chronic pulmonary heart disease unspecified
    </td>
    <td>LLT
    </td>
-   <td><p style="text-align: right">
-87837008</p>
-
+   <td>87837008
    </td>
    <td>Chronic pulmonary heart disease
    </td>
@@ -1286,17 +1137,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10076605</p>
-
+   <td>10076605
    </td>
    <td>Right-to-left cardiac shunt
    </td>
    <td>PT
    </td>
-   <td><p style="text-align: right">
-441826000</p>
-
+   <td>441826000
    </td>
    <td>Right to left cardiac shunt
    </td>
@@ -1306,15 +1153,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10001026</p>
-
+   <td>10001026
    </td>
    <td>Acute pulmonary heart disease
    </td>
    <td>LLT
    </td>
-   <td>	67189007	
+   <td>67189007
    </td>
    <td>Acute pulmonary heart disease
    </td>
@@ -1324,15 +1169,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10009114</p>
-
+   <td>10009114
    </td>
    <td>Chronic pulmonary heart disease, unspecified
    </td>
    <td>LLT
    </td>
-   <td>87837008	
+   <td>87837008
    </td>
    <td>Chronic pulmonary heart disease
    </td>
@@ -1342,15 +1185,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10010971</p>
-
+   <td>10010971
    </td>
    <td>Cor pulmonale NOS
    </td>
    <td>LLT
    </td>
-   <td>83291003	
+   <td>83291003
    </td>
    <td>Cor pulmonale
    </td>
@@ -1360,15 +1201,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10013106</p>
-
+   <td>10013106
    </td>
    <td>Disease heart pulmonary
    </td>
    <td>LLT
    </td>
-   <td>274096000	
+   <td>274096000
    </td>
    <td>Pulmonary heart disease
    </td>
@@ -1378,15 +1217,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10019275</p>
-
+   <td>10019275
    </td>
    <td>Heart disease pulmonary
    </td>
    <td>LLT
    </td>
-   <td>274096000	
+   <td>274096000
    </td>
    <td>Pulmonary heart disease
    </td>
@@ -1396,9 +1233,7 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10037401</p>
-
+   <td>10037401
    </td>
    <td>Pulmonary hypertensions
    </td>
@@ -1414,9 +1249,7 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10050701</p>
-
+   <td>10050701
    </td>
    <td>Congenital pulmonary hypertension
    </td>
@@ -1432,15 +1265,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10063561</p>
-
+   <td>10063561
    </td>
    <td>Pulmonary artery wall hypertrophy
    </td>
    <td>PT
    </td>
-   <td>251039005	
+   <td>251039005
    </td>
    <td>Pulmonary artery finding
    </td>
@@ -1450,9 +1281,7 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10068726</p>
-
+   <td>10068726
    </td>
    <td>Pulmonary hypertensive crisis
    </td>
@@ -1468,15 +1297,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10074301</p>
-
+   <td>10074301
    </td>
    <td>Right ventricular hypertension
    </td>
    <td>PT
    </td>
-   <td>	461321006	
+   <td>	461321006
    </td>
    <td>Right ventricular hypertension
    </td>
@@ -1486,15 +1313,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10076613</p>
-
+   <td>10076613
    </td>
    <td>Right-to-left atrial shunt
    </td>
    <td>LLT
    </td>
-   <td>	441826000	
+   <td>	441826000
    </td>
    <td>Right to left cardiac shunt
    </td>
@@ -1504,15 +1329,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10076614</p>
-
+   <td>10076614
    </td>
    <td>Right-to-left ventricular shunt
    </td>
    <td>LLT
    </td>
-   <td>441826000	
+   <td>441826000
    </td>
    <td>Right to left cardiac shunt
    </td>
@@ -1522,15 +1345,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10077023</p>
-
+   <td>10077023
    </td>
    <td>Alveolar capillary dysplasia
    </td>
    <td>PT
    </td>
-   <td>708028001	
+   <td>708028001
    </td>
    <td>Congenital pulmonary alveolar capillary dysplasia
    </td>
@@ -1540,9 +1361,7 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10082615</p>
-
+   <td>10082615
    </td>
    <td>Coronary sinus dilatation
    </td>
@@ -1558,9 +1377,7 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
   </tr>
   <tr>
-   <td><p style="text-align: right">
-10083882</p>
-
+   <td>10083882
    </td>
    <td>Alveolar capillary dysplasia with misalignment of pulmonary veins
    </td>
@@ -1584,13 +1401,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
 
 <table>
   <tr>
-   <td>Diagnosis
+   <td><strong>Source code description</strong>
    </td>
-   <td>SNOMED CODE
+   <td><strong>SNOMED code</strong>
    </td>
-   <td>SNOMED NAME
+   <td><strong>SNOMED description</strong>
    </td>
-   <td>Comment
+   <td><strong>Comment</strong>
    </td>
   </tr>
   <tr>
@@ -1628,11 +1445,13 @@ In order to store the grouping variable originating from the source (e.g., WHO C
    </td>
    <td>The exact causation may be specified as Condition/Drug exposure linked with fact_relationship
 <p>
-OR concept to be added
+OR
+<p>
+concept to be added
    </td>
   </tr>
   <tr>
-   <td colspan="3" >or
+   <td colspan="3" >OR
    </td>
   </tr>
   <tr>
@@ -1642,7 +1461,9 @@ OR concept to be added
    </td>
    <td>The exact causation may be specified as Condition/Drug exposure linked with fact_relationship
 <p>
-OR concept to be added
+OR
+<p>
+concept to be added
    </td>
   </tr>
   <tr>
@@ -1688,7 +1509,11 @@ OR concept to be added
    </td>
    <td>Pulmonary arterial hypertension associated with congenital heart disease
    </td>
-   <td>The exact causation may be specified as Condition/Observation linked with fact_relationship or by Extra OMOP fields
+   <td>The exact causation may be specified as Condition/Observation linked with fact_relationship
+<p>
+OR
+<p>
+concept to be added
    </td>
   </tr>
   <tr>
@@ -1802,7 +1627,7 @@ OR concept to be added
    </td>
    <td>697913004
    </td>
-   <td>Pulmonary hypertension due to pulmonary disease with mixed restrictive and obstructive pattern (disorder)
+   <td>Pulmonary hypertension due to pulmonary disease with mixed restrictive and obstructive pattern
    </td>
    <td>
    </td>
@@ -1812,7 +1637,7 @@ OR concept to be added
    </td>
    <td colspan="2" >Not covered by SNOMED
    </td>
-   <td>To be stored as hierarchical parent 
+   <td>To be stored as hierarchical parent
    </td>
   </tr>
   <tr>
@@ -1834,7 +1659,7 @@ OR concept to be added
   <tr>
    <td>4.1 Chronic thromboembolic PH
    </td>
-   <td>233947005	
+   <td>233947005
    </td>
    <td>Chronic thromboembolic pulmonary hypertension
    </td>
@@ -1846,7 +1671,7 @@ OR concept to be added
    </td>
    <td>233946001
    </td>
-   <td>Large vessel pulmonary hypertension (disorder)
+   <td>Large vessel pulmonary hypertension
    </td>
    <td>
    </td>
@@ -1904,7 +1729,7 @@ OR concept to be added
    </td>
    <td><strong>SNOMED code</strong>
    </td>
-   <td><strong>SNOMED name</strong>
+   <td><strong>SNOMED description</strong>
    </td>
   </tr>
   <tr>
@@ -1948,13 +1773,13 @@ OR concept to be added
   <tr>
    <td><strong>ICD10CM code</strong>
    </td>
-   <td><strong>ICD10CM name</strong>
+   <td><strong>ICD10CM description</strong>
    </td>
    <td><strong>Diagnostic category related to the ICD10CM code</strong>
    </td>
    <td><strong>SNOMED code</strong>
    </td>
-   <td><strong>SNOMED name</strong>
+   <td><strong>SNOMED description</strong>
    </td>
   </tr>
   <tr>
@@ -2004,9 +1829,9 @@ Pulmonary hypertension NOS
    <td>
     Secondary pulmonary arterial hypertension
    </td>
-   <td>Secondary pulmonary arterial hypertension (Associated)(drug-induced) (toxin-induced) 
+   <td>Secondary pulmonary arterial hypertension (Associated) (drug-induced) (toxin-induced) 
 <p>
-pulmonary arterial hypertension NOS (Associated)drug-induced) (toxin-induced) (secondary) 
+pulmonary arterial hypertension NOS (Associated) drug-induced) (toxin-induced) (secondary) 
 <p>
 group 1 pulmonary hypertension
    </td>
@@ -2044,7 +1869,7 @@ Group 3 pulmonary hypertension
    </td>
    <td>697910001
    </td>
-   <td>Pulmonary hypertension due to lung disease and/or hypoxia (disorder)
+   <td>Pulmonary hypertension due to lung disease and/or hypoxia
    </td>
   </tr>
   <tr>
@@ -2063,7 +1888,7 @@ Group 4 pulmonary hypertension
    </td>
   </tr>
   <tr>
-   <td>I27.29	
+   <td>I27.29
    </td>
    <td>
     Other secondary pulmonary hypertension
