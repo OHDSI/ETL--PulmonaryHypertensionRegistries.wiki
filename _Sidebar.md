@@ -10,6 +10,7 @@
     * [Death](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#death)
 * [Getting Full Dates](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Getting-Full-Dates)
     * [General approach for date imputation](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Getting-Full-Dates#general-approach-for-date-imputation)
+    * [Examples](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Getting-Full-Dates#examples)
 * [Registry-related Data](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Registry%E2%80%90related-Data)
     * [Enrollment, informed consent and study termination](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Registry%E2%80%90related-Data#enrollment-eligibility-informed-consent-and-study-termination)
     * [Study information](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Registry%E2%80%90related-Data#study-information)
