@@ -1,14 +1,15 @@
+Typically, two kinds of healthcare encounters are presented in the registry or clinical trial data: study visits and hospitalizations.
+
+
 ## Study visits
-<!-- SDTM SV domain
-what is a visit?
-one day assumption
-type concepts used
-tips on handling such visits in OMOP CDM-->
+
+Study visits form a skeleton of a study. Every patient’s interaction with a study itself starts from a Screening visit, and then they may proceed to a Baseline visit and Follow-up visits. Usually, such encounters happen within one day, so we assume the start date of the visit be equal to the end date of the visit unless there are explicit visit dates in the source dataset. In our practice, the concept id [581477 - ‘Office visit’](https://athena.ohdsi.org/search-terms/terms/581477) is a suitable match for an in-person meeting with a healthcare professional. As for type concepts, use the concept ids recommended in the [General Thoughts](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#type-concepts). It makes sense to populate the preceding_visit_occurrence_id field for study visits since the order of visits is known from the source. Technically, the preceding ids can be populated by a window function either on the source table or the CDM visit_occurrece table.
+
 
 ## Hospitalizations
-<!-- SDTM HO domain
-dates and types
- -->
+
+Another critical interaction with the healthcare system for a patient is hospitalization. Sometimes, such information can be scattered over multiple tables of the source dataset. For example, it can be recorded as an outcome of an adverse event in an appropriate table. In terms of the CDM, hospitalizations differ from study visits by concept id (i.e., [9201 - ‘Inpatient visit’](https://athena.ohdsi.org/search-terms/terms/9201)). They also usually last more than one day. However, the preceding visit occurrence id field can also be populated the same way as for study visits - referencing preceding hospitalization or being left unpopulated.
+
 
 ## Observation period
 <!-- Clinical Trials WG approach
