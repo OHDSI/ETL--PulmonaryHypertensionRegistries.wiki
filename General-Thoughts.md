@@ -36,6 +36,10 @@ All 'negative' events disregarding their source domains are stored in the Observ
 For 'Unknown' events, the idea proposed above is valid. Among Athena offerings for observation concept id the following concepts worth considering: [4270455 - Procedure status unknown](https://athena.ohdsi.org/search-terms/terms/4270455), [4287024 - Medical history unknown](https://athena.ohdsi.org/search-terms/terms/4287024).
 
 
+## Pre- and Post-Coordination
+<!-- What is pre- and post-coordination? -->
+
+
 ## PH classification
 <!-- Clinical classification to SDTM classification and to SNOMED concepts that are used in the OMOP CDM -->
 
