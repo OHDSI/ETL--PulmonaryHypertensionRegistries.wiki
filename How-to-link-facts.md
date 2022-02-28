@@ -7,6 +7,29 @@ The [fact relationship](https://ohdsi.github.io/CommonDataModel/cdm53.html#FACT_
 
 Here is an example for using the fact_relationship table. Let us take the 'Arterial O2 while patient on supplemental oxygen, %' as a source concept. In OMOP terms, this event consists of a [measurement of the oxygen saturation](https://athena.ohdsi.org/search-terms/terms/4013965) and an [oxygen therapy procedure](https://athena.ohdsi.org/search-terms/terms/4239130), so two records in the appropriate tables are created. Finally, these two records are linked via the fact relationship table with the [during](https://athena.ohdsi.org/search-terms/terms/4162730) as a relationship concept id.
 
+The source table:
+
+| clinical event | event date | ... |
+| :-: | :-: | :-: |
+| Arterial O2 while patient on supplemental oxygen, % | 2015-05-06 | ... |
+
+This event is mapped to the following CDM events:
+
+| procedure_occurrence_id | procedure_concept_id | procedure_date | ... |  
+| :-: | :-: | :-: | :-: |
+| 1234 | [4239130](https://athena.ohdsi.org/search-terms/terms/4239130) | 2015-05-06 | ... |
+
+| measurement_id | measurement_concept_id | measurement_date | ... |
+| :-: | :-: | :-: | :-: |
+| 2345 | [4013965](https://athena.ohdsi.org/search-terms/terms/4013965) | 2015-05-06 | ... |
+
+The fact_relationship table:
+
+| domain_concept_id | fact_id_1 | domain_concept_id_2 | fact_id_2 | relationship_concept_id |
+| :-: | :-: | :-: | :-: | :-: |
+| [1147330](https://athena.ohdsi.org/search-terms/terms/1147330) | 1234 | [1147301](https://athena.ohdsi.org/search-terms/terms/1147301) | 2345 | [4162730](https://athena.ohdsi.org/search-terms/terms/4162730) |
+
+
 
 ## Event fields and event ids
 
@@ -16,7 +39,32 @@ Taking the v5.4 approach, we see two facts: the main event and its modifier (may
 
 One significant advantage of the v5.4 approach is that it can modify any field of the main event, not just the whole record like the fact relationship approach. It can be helpful, for example, when a value_as_concept_id needs to be modified.
 
-A good example of how to populate these additional v5.4 fields can be found in the Clinical Trials WG [wiki](https://github.com/OHDSI/ClinicalTrialsWGETL/wiki/Topic-3:-Seriousness,-Severity-and-Causality) and [repository](https://github.com/OHDSI/ClinicalTrialsWGETL/blob/master/src/sql/cdm_observation.sql).
+Here is the example above rewritten with v5.4 fields.
+
+The source table:
+
+| clinical event | event date | ... |
+| :-: | :-: | :-: |
+| Arterial O2 while patient on supplemental oxygen, % | 2015-05-06 | ... |
+
+This event is mapped to the procedure_occurrence table:
+
+| procedure_occurrence_id | procedure_concept_id | procedure_date | ... |  
+| :-: | :-: | :-: | :-: |
+| 1234 | [4239130](https://athena.ohdsi.org/search-terms/terms/4239130) | 2015-05-06 | ... |
+
+And the measurement table:
+
+| measurement_id | measurement_concept_id | measurement_date | measurement_event_id | meas_event_field_concept_id | ... |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| 2345 | [4013965](https://athena.ohdsi.org/search-terms/terms/4013965) | 2015-05-06 | 1234 | [1147082](https://athena.ohdsi.org/search-terms/terms/1147082) | ... |
+
+
+
+
+
+
+Also a good example of how to populate these additional v5.4 fields can be found in the Clinical Trials WG [wiki](https://github.com/OHDSI/ClinicalTrialsWGETL/wiki/Topic-3:-Seriousness,-Severity-and-Causality) and [repository](https://github.com/OHDSI/ClinicalTrialsWGETL/blob/master/src/sql/cdm_observation.sql).
 
 
 ## Custom concepts
