@@ -1,3 +1,8 @@
+Ideally, an ETL translates the source data into a target data module as accurately as possible without any data loss or alteration. However, it is not possible in practice since data cleaning is always happening to some extent.
+
+Generally, in the ETL, we recommend dropping only records that a researcher would have dropped anyway (according to SAP, protocol, etc., or CDM restrictions, i.e., absence of patient identifier) and keeping all others. We do not correct errors in the lab results (delegating this to the researcher), except blunders and incomplete results, substituted with NULLs. The latter lets us keep the fact that a measurement was taken, although the result of that measurement is not available. To sum up, the data cleaning principle is to be transparent for the researcher without significant alteration of the source data. 
+
+
 ## CDM version
 Currently, three CDM versions, [5.3](https://ohdsi.github.io/CommonDataModel/cdm53.html), [5.4](https://ohdsi.github.io/CommonDataModel/cdm54.html), and [6.0](https://ohdsi.github.io/CommonDataModel/cdm60.html), are available as candidates for conversion. However, v6.0 is not fully supported by the OHDSI tools, and it is not ready for mainstream use.
 
@@ -29,7 +34,7 @@ We recommend substituting original un-mappable values with some generic ones for
 
 
 ## Negative and unknown events
-In clinical trials and registries, it is common to store 'negative' events that have not been done or have not occurred. However, it is not the case for the OMOP CDM. The CDM handles 'negative' events differently because of the observation period. If there is no record of an event during this time, this event is considered absent (also it might have occurred without being recorded). This statement, though, should not be extrapolated for 'negative' events outside of the observation period. Although such an approach is refined for observational studies, the CDM was initially created for. Sometimes it cannot satisfy the needs of researchers who work with registries and clinical trial data. Thankfully, the [Athena](https://athena.ohdsi.org/) concept set allows us to store 'negative' events if there is a strong use case for it.   
+In clinical trials and registries, it is common to store 'negative' events that have not been done or have not occurred. However, it is not the case for the OMOP CDM. The CDM handles 'negative' events differently because of the observation period. If there is no record of an event during this time, this event is considered absent. Nevertheless, this statement should not be extrapolated for 'negative' events outside the observation period. Although such an approach is refined for observational studies, it cannot satisfy the needs of researchers who work with registries and clinical trial data. Thankfully, the [Athena](https://athena.ohdsi.org/) concept set allows us to store 'negative' events if there are strong use cases for them.   
 
 All 'negative' events disregarding their source domains are stored in the Observation table. If there is a valid standard concept summarizing the absence of an event, then it should be used, i.e., 44811030 - No history of deep vein thrombosis, 45763681 - No history of depression, etc. If there is no such concept, the event itself is stored as value as concept id with the observation concept id among the following:  [40481925 - No history of clinical finding in subject](https://athena.ohdsi.org/search-terms/terms/40481925), [4166732 - No history of procedure](https://athena.ohdsi.org/search-terms/terms/4166732), or [4032324 - No history of](https://athena.ohdsi.org/search-terms/terms/4032324).  
 
@@ -37,7 +42,7 @@ For 'Unknown' events, the idea proposed above is valid. Among Athena offerings f
 
 
 ## Pre- and Post-Coordination
-<!-- What is pre- and post-coordination? -->
+See [here](https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling).
 
 
 ## PH classification

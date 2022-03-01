@@ -13,15 +13,21 @@ The source table:
 | :-: | :-: | :-: |
 | Arterial O2 while patient on supplemental oxygen, % | 2015-05-06 | ... |
 
+<br>
+
 This event is mapped to the following CDM events:
 
 | procedure_occurrence_id | procedure_concept_id | procedure_date | ... |  
 | :-: | :-: | :-: | :-: |
 | 1234 | [4239130](https://athena.ohdsi.org/search-terms/terms/4239130) | 2015-05-06 | ... |
 
+<br>
+
 | measurement_id | measurement_concept_id | measurement_date | ... |
 | :-: | :-: | :-: | :-: |
 | 2345 | [4013965](https://athena.ohdsi.org/search-terms/terms/4013965) | 2015-05-06 | ... |
+
+<br>
 
 The fact_relationship table:
 
@@ -29,7 +35,7 @@ The fact_relationship table:
 | :-: | :-: | :-: | :-: | :-: |
 | [1147330](https://athena.ohdsi.org/search-terms/terms/1147330) | 1234 | [1147301](https://athena.ohdsi.org/search-terms/terms/1147301) | 2345 | [4162730](https://athena.ohdsi.org/search-terms/terms/4162730) |
 
-
+<br>
 
 ## Event fields and event ids
 
@@ -41,27 +47,28 @@ One significant advantage of the v5.4 approach is that it can modify any field o
 
 Here is the example above rewritten with v5.4 fields.
 
+<br>
 The source table:
 
 | clinical event | event date | ... |
 | :-: | :-: | :-: |
 | Arterial O2 while patient on supplemental oxygen, % | 2015-05-06 | ... |
 
+<br>
 This event is mapped to the procedure_occurrence table:
 
 | procedure_occurrence_id | procedure_concept_id | procedure_date | ... |  
 | :-: | :-: | :-: | :-: |
 | 1234 | [4239130](https://athena.ohdsi.org/search-terms/terms/4239130) | 2015-05-06 | ... |
 
+<br>
 And the measurement table:
 
 | measurement_id | measurement_concept_id | measurement_date | measurement_event_id | meas_event_field_concept_id | ... |
 | :-: | :-: | :-: | :-: | :-: | :-: |
 | 2345 | [4013965](https://athena.ohdsi.org/search-terms/terms/4013965) | 2015-05-06 | 1234 | [1147082](https://athena.ohdsi.org/search-terms/terms/1147082) | ... |
 
-
-
-
+<br>
 
 
 Also a good example of how to populate these additional v5.4 fields can be found in the Clinical Trials WG [wiki](https://github.com/OHDSI/ClinicalTrialsWGETL/wiki/Topic-3:-Seriousness,-Severity-and-Causality) and [repository](https://github.com/OHDSI/ClinicalTrialsWGETL/blob/master/src/sql/cdm_observation.sql).
