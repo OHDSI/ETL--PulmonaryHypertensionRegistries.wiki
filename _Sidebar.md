@@ -5,6 +5,7 @@
     * [Multiple sources](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#multiple-sources)
     * [Type concepts](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#type-concepts)
     * [Patient](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#patient)
+    * [Qualifiers and linked facts](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#qualifiers-and-linked-facts)
     * [Negative and unknown events](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#negative-and-unknown-events)
     * [Pre- and Post-Coordination](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#pre--and-post-coordination)
     * [PH classification](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#ph-classification)
