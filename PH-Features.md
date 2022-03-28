@@ -1,9 +1,11 @@
 ## Pre- and Post-Coordination
-See [here](https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling).
+Storing the information as a code that represents a single unique concept does not always convey all the information necessary for clinical care, population management, and research. The data modeling methods applied to address the issue are Pre- and Post-coordination. These approaches either provide the usage of complex structures (Post-coordination) or explicit all-in-one entities (Pre-coordination) to cover the source semantics.
+
+Read more about it [here](https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling).
 
 
 ## PH classification
-<!-- Clinical classification to SDTM classification and to SNOMED concepts that are used in the OMOP CDM -->
+Pulmonary hypertension with all its clinical complexity resulted in development of several ways to recognize and reflect the relevant clinical entities in schemas, called classifications. Design principles, internal ontological crosswalks for most prominent classifications are described in detail in [the respective chapter](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-terminology-and-Its-Mapping-to-Standard-Vocabulary).
 
 
 ## Death
