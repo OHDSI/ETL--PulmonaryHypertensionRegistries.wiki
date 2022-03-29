@@ -15,7 +15,7 @@ If you are starting building your harmonization project, we would recommend pick
 * if a source PH registry is multinational, v5.4 is handy since it has the country fields in the [location](https://ohdsi.github.io/CommonDataModel/cdm54.html#LOCATION) table
 
 
-## Patient
+## Patient-Centricity
 The CDM is a [patient-centric](https://ohdsi.github.io/TheBookOfOhdsi/CommonDataModel.html#model-Conv) model, so the person table is essential. Here are some aspects worth paying attention to.
 
 One working on harmonization projects should always keep in mind that person source value should be unique across all aggregated datasets. If source datasets are in SDTM, unique subject identifiers (USUBJID) are preferred over just subject identifiers (SUBJID). For other types of sources, the idea of USUBJID can be borrowed - use a combination of a study identifier and a unique patient identifier within the study as a person source value.     
