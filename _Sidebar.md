@@ -9,7 +9,7 @@
     * [Type concepts](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Registry-Features#type-concepts)
     * [Qualifiers and linked facts](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Registry-Features#qualifiers-and-linked-facts)
     * [Negative and unknown events](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Registry-Features#negative-and-unknown-events)
-* [Important Considerations: PH Data](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-Features)
+* [Important Considerations: Pulmonary Hypertension](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-Features)
     * [Pre- and Post-Coordination](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-Features#pre--and-post-coordination)
     * [PH classification](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-Features#ph-classification)
     * [Death](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-Features#death)
