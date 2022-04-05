@@ -13,7 +13,7 @@ Another critical interaction with the healthcare system for a patient is hospita
 
 ## Observation period
 
-When it comes to the observation period, an obvious decision would be to make it the same as an enrollment period for the study (for each person). So, we can choose a start date as either a date of informed consent signed or the actual enrollment date if it is available. The end date of the observation period would be a day when a person left the study for some reason, i.e., completion of the study, withdrawal of the consent, death, etc.
+When it comes to defining the patient's observation period, it makes sense to consider it his or her time enrolled in the study. So, we can choose a start date as either a date of informed consent signed or the actual enrollment date if it is available. The end date of the observation period would be a day when a person left the study for some reason, i.e., completion of the study, withdrawal of the consent, death, etc.
 
 As for visits, the type concepts should be chosen according to our previous [recommendations](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/General-Thoughts#type-concepts).
 
