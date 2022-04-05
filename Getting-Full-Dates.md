@@ -4,11 +4,11 @@ There is no need to say that this step can tremendously affect scientific result
 
 ## General approach for date imputation
 
-The main principle we recommend following is to keep an original date in the CDM data. It can be useful to trace back to the source dates for resolving some data issues. This may also help when a researcher has a different view on how dates should be imputed.
+As a general principle, all original dates should be retained  in the CDM data, independent of their level of completeness. This can be useful to trace back to the source dates for resolving some data issues. This may also help when a researcher has a different view on how dates should be imputed.
 
 Secondly, it is always good to follow instructions for dates imputation for the particular PH registry if they are available. They can be found in documentation like statistical analysis plans (SAPs), study protocols, etc.
 
-Thirdly, be consistent. If you aggregate data from multiple sources, you should apply the same logic and principles when imputing the same types of dates. For example, if you impute partial dates where only the year is available with June 30, you should not impute similar incomplete dates with, say, January 1 and so on. The same should be valid for dates within a dataset. Any logic for imputation should be well-grounded. Speaking about multiple sources, it is worth noting that often not all the sources can be trusted equally. This aspect should also be taken into account when working on dates imputation.
+Thirdly, be consistent. If you aggregate data from multiple sources, you should apply the same logic and principles when imputing the same types of dates. For example, if you impute partial dates where only the year is available with June 30, you should apply this logic across the entire database (e.g., don't jump between June 30, January 1, December 31 etc.). Only if important reference dates are available, exceptions might be made. Any logic for imputation should be well-grounded. Speaking about multiple sources, it is worth noting that often not all the sources can be trusted equally. This aspect should also be taken into account when working on dates imputation.
 
 Fourthly, there might be dependencies between the dates that should be considered, so the order of imputation does matter. For example, you may impute a procedure date with a visit date, so the visit date should be imputed first.
 
