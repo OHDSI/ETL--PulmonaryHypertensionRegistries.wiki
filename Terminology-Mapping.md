@@ -1,6 +1,11 @@
+## Pre- and Post-Coordination
+Storing the information as a code that represents a single unique concept does not always convey all the information necessary for clinical care, population management, and research. The data modeling methods applied to address the issue are Pre- and Post-coordination. These approaches either provide the usage of complex structures (Post-coordination) or explicit all-in-one entities (Pre-coordination) to cover the source semantics.
+
+Read more about it [here](https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling).
+
+
 ## MedDRA
 The data stored as The Medical Dictionary for Regulatory Activities ([MedDRA](https://www.meddra.org/)) terms are usually adverse events and medical history terms. The majority of classified terms are used to relate the medical events to specific drug or device exposures. Predominantly, these events are clinical findings and laboratory test abnormalities. The terms from the vocabulary are mapped to the appropriate OMOP standards by the following rules:
-
 
 
 * Clinical events such as symptoms and signs, conditions and other clinical findings (excluding some allergic reactions) are mapped to explicit [pre-coordinated](https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling#pre-coordination) OMOP entities, with  some cases of usage of independent [post-coordinated](https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling#post-coordiantion) facts or 1-to-many mapping.
