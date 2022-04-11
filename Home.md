@@ -3,7 +3,10 @@ Pulmonary hypertension (PH) is a progressive and ultimately fatal disease. Accor
 In PH, there are several recently completed and currently ongoing registries available in different formats. Registries mandated by regulatory agencies are typically formatted according to CDISC SDTM standards. Registries are vital sources of information that can provide insight into the characteristics and longitudinal trends of a specific patient population [[2](#2), [3](#3)].
 
 
-This wiki will guide you through converting your PH registry data into OMOP CDM.
+This wiki will guide you through converting your PH registry data into OMOP CDM. In computing, such a conversion is called [ETL](https://en.wikipedia.org/wiki/Extract,_transform,_load).
+
+Sometimes in this wiki, we reference Study Data Tabulation Model (SDTM) tables as examples of source tables. It it not required to be proficient in SDTM, but having some familiarity would be helpful. More information about CDISC SDTM can be found on their official [website](https://www.cdisc.org/standards/foundational/sdtm).
+
 
 ## References
 

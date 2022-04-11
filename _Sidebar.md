@@ -24,6 +24,7 @@
     * [Appendix](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-terminology-and-Its-Mapping-to-Standard-Vocabulary#appendix)
 * [Getting Full Dates](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Getting-Full-Dates)
     * [General approach for date imputation](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Getting-Full-Dates#general-approach-for-date-imputation)
+    * [Year of birth](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Getting-Full-Dates#year-of-birth)
     * [Examples](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Getting-Full-Dates#examples)
 * [Registry-related Data](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Registry%E2%80%90related-Data)
     * [Enrollment, informed consent and study termination](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Registry%E2%80%90related-Data#enrollment-eligibility-informed-consent-and-study-termination)

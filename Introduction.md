@@ -9,11 +9,12 @@ The data available on PH subgroups are limited; databases of patients with PH an
 
 First of all, the ultimate goal for a researcher is to get more robust conclusions on real-world data. As the law of large numbers suggests, the larger the sample size, the more likely its characteristics will be close to the population ones. In other words, it is worth expanding the data. A cost-effective way to achieve this is to combine all available data sources [[1](#1)].
 
-However, it is difficult to merge data without losing information since each dataset has its original purpose, objectives, structure, and terminology. A logical solution to address this problem would be to store data in some standardized format.
+However, it is difficult to merge data without losing information since each dataset has its original purpose, objectives, structure, and terminology. A logical solution to address this problem would be to store data in a standardized format.
 
 Moreover, data harmonization and federation have become a new paradigm for the analysis of health data and are considered as the future for research collaboration and real-world evidence generation in rare diseases. A successful example of such a federated data network is the [European Health Data Evidence Network (EHDEN)](https://www.ehden.eu/), which adopted the OMOP CDM as a core data model.
 
-Among the advantages of standardizing to the OMOP CDM are:
+Four key advantages of standardizing to the OMOP CDM are:
+* The CDM is a [patient-centric](https://ohdsi.github.io/TheBookOfOhdsi/CommonDataModel.html#model-Conv) model
 * OMOP CDM is data agnostic, so users do not need to understand all database-specific schema details
 * it relies on firmly controlled terminology that makes datasets comparable and concepts accessible for researchers
 * its fixed structure simplifies application development (in a replication analysis, it has been reported that up to 80% less programming time was required in OMOP CDM than in the raw data [[2](#2)])
@@ -40,23 +41,28 @@ Type concepts indicate the provenance of a record in the OMOP CDM. [32809 - Case
 
 ## Pulmonary Hypertension - General Information
 
-Pulmonary hypertension with all its clinical complexity resulted in development of several ways to recognize and reflect the relevant clinical entities in schemas, called classifications. Design principles, internal ontological crosswalks for most prominent classifications are described in detail in [the respective chapter](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-terminology-and-Its-Mapping-to-Standard-Vocabulary).
+Pulmonary hypertension with all its clinical complexity resulted in the development of several ways to recognize and reflect the relevant clinical entities in schemas, called classifications. Design principles and internal ontological crosswalks for the most prominent classifications are described in detail in [the respective chapter](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-terminology-and-Its-Mapping-to-Standard-Vocabulary). One thing to note here is that while working with PH registries be prepared to deal with classification concepts and free text as coded entities rather than with vocabularies common in electronic health records (EHR) or claims datasets. More on this topic is [here](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/Terminology-Mapping).
 
 
 ## Registry Data - General Considerations
 
+As it was mentioned above, Pulmonary Hypertension datasets rely on classifications and free text so do the registries in general.
+
 ### Multiple sources
-Sometimes a registry is formed by several sources that come from different case report forms. In such cases, different CRF forms should be handled differently during ETL so that no peculiarity is missed.
+Sometimes a registry is formed by several sources that come from different case report forms (CRF). In such cases, different CRF forms should be handled differently during ETL so that no peculiarity is missed.
 
 ### Causality and linked facts
 Registry data (as well as, clinical trials data) abounds in qualifiers and interlinked facts, like seriousness and causality for adverse events, pre- and postexercise lab data, etc. To find out how to store such data, see [How to Link Facts](https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/How-to-link-facts) chapter.
 
 ### Negative and unknown events
-In clinical trials and registries, it is common to store 'negative' events that have not been done or have not occurred. However, it is not the case for the OMOP CDM. The CDM handles 'negative' events differently because of the observation period. If there is no record of an event during this time, this event is considered absent. Nevertheless, this statement should not be extrapolated for 'negative' events outside the observation period. Although such an approach is refined for observational studies, it cannot satisfy the needs of researchers who work with registries and clinical trial data. Thankfully, the [Athena](https://athena.ohdsi.org/) concept set allows us to store 'negative' events if there are strong use cases for them.   
+In clinical trials and registries, it is common to store 'negative' events that have not been done or have not occurred. However, it is not the case for the OMOP CDM. The CDM handles 'negative' events differently because of the observation period. If there is no record of an event during this time, this event is considered absent. Nevertheless, this statement should not be extrapolated for 'negative' events outside the observation period. Although such an approach is refined for observational studies, it cannot satisfy the needs of researchers who work with registries and clinical trial data. Thankfully, the [Athena](https://athena.ohdsi.org/) concept set allows us to store 'negative' events.
 
 All 'negative' events disregarding their source domains are stored in the Observation table. If there is a valid standard concept summarizing the absence of an event, then it should be used, i.e., 44811030 - No history of deep vein thrombosis, 45763681 - No history of depression, etc. If there is no such concept, the event itself is stored as value as concept id with the observation concept id among the following:  [40481925 - No history of clinical finding in subject](https://athena.ohdsi.org/search-terms/terms/40481925), [4166732 - No history of procedure](https://athena.ohdsi.org/search-terms/terms/4166732), or [4032324 - No history of](https://athena.ohdsi.org/search-terms/terms/4032324).  
 
 For 'Unknown' events, the idea proposed above is valid. Among Athena offerings for observation concept id the following concepts worth considering: [4270455 - Procedure status unknown](https://athena.ohdsi.org/search-terms/terms/4270455), [4287024 - Medical history unknown](https://athena.ohdsi.org/search-terms/terms/4287024).
+
+Having such information in the CDM might be helpful if you want to know how many patients have been tested for something, how many have not, and what percentage of the population has unknown status if they have been tested or not.
+
 
 ## References
 
