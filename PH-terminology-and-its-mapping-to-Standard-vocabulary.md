@@ -2,10 +2,10 @@
 
 
 <p>
-The course of pulmonary hypertension (PH) makes physicians underestimate its real prevalence resulting in inadequate disease management, poor control and inferior outcomes [<a href="https://err.ersjournals.com/content/23/134/450#ref-2">link</a>]. The data collections, such as disease registries, may improve the caregivers' adjustments and influence the real world practice.
+The course of pulmonary hypertension (PH) makes physicians underestimate its real prevalence resulting in inadequate disease management, poor control and inferior outcomes [<a href="https://err.ersjournals.com/content/23/134/450#ref-2">link</a>]. Disease-specific data collections, such as PH registries, may inform and improve the caregivers' adjustments, decrease time to diagnosis,  and support treatment decisions in real world clinical practice.
 </p>
 <p>
-The most common and explicit terminology which is used by clinicians in guidance and management of patients with PH is the World Symposium on Pulmonary Hypertension Clinical Classification (WSCC) [<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6584967/">link</a>]. There are 5 specific groups in which entities are organized according to pathogenesis and practical relevance (Table 1).
+The most common and explicit terminology which is used by clinicians in guidance and management of patients with PH is the World Symposium on Pulmonary Hypertension Clinical Classification (WSCC) [<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6584967/">link</a>]. There are 5 specific groups in which PH patients can be classified  according to pathogenesis and practical relevance (Table 1).
 </p>
 <p>
 <strong>Table 1 - Clinical classification of pulmonary hypertension (6th World Symposium on Pulmonary Hypertension, February 2018)</strong>
@@ -144,7 +144,7 @@ The most common and explicit terminology which is used by clinicians in guidance
 
 
 <p>
-Another clinically relevant classification is World Health Organization Classification (WHO) which mostly overlaps with WSCC but is less detailed. It includes 5 groups:
+Another clinically relevant classification of PH into 5 groups is the World Health Organization Classification (WHO) which essentially overlaps with WSCC but is less detailed::
 </p>
 <p>
 Group 1 - Pulmonary arterial hypertension (PAH)
@@ -162,10 +162,10 @@ Group 4 - Chronic thromboembolic pulmonary hypertension (CTEPH)
 Group 5 - Pulmonary hypertension with unclear or multifactorial etiologies, including hematologic disorders (eg, myeloproliferative disorders), systemic disorders (eg, sarcoidosis, pulmonary Langerhans cell histiocytosis, lymphangioleiomyomatosis, neurofibromatosis, vasculitis), metabolic disorders (eg, glycogen storage disease, Gaucher disease, thyroid disorders), and miscellaneous conditions (eg, tumor obstruction, mediastinal fibrosis, chronic renal failure on dialysis).
 </p>
 <p>
-WSCC terms can not be fully mapped to the SNOMED terminology in 1-to-1 fashion due to differences in diagnosis representation (<a href="https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-terminology-and-its-mapping-to-Standard-vocabulary#appendix-1---wscc-clinical-ph-diagnosis-and-its-representation-in-snomed">Appendix 1</a>). However, it doesn't create any real limitations in studies and may be solved by using the post-coordinated expressions in phenotyping or creation of new pre-coordinated Condition concepts.
+WSCC terms can not be fully mapped to the SNOMED terminology in 1-to-1 fashion due to differences in diagnosis representation (<a href="https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-terminology-and-its-mapping-to-Standard-vocabulary#appendix-1---wscc-clinical-ph-diagnosis-and-its-representation-in-snomed">Appendix 1</a>). However, this does not create any real limitations in studies and may be solved by using the <a href="https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling">post-coordinated</a> expressions in phenotyping or creation of new <a href="https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling">pre-coordinated</a> Condition concepts.
 </p>
 <p>
-The diagnosis of pulmonary hypertension is a complex issue in a variety of data sources. Clinicians usually record the diagnosis in fashion that is not appropriate for subsequent analysis, thus mapping and harmonization steps are crucial.
+The recording and differentiation of  a diagnosis of PH can be complex in a variety of data sources. Clinicians usually record the diagnosis in fashion that is not appropriate for subsequent analysis (e.g. free text or unstructured data), thus mapping and harmonization steps are crucial.
 </p>
 <h1>Data representation in PH registries</h1>
 
@@ -184,7 +184,7 @@ The real world data (RWD) assets may have several ways to define PH diagnosis:
 
 
 <p>
-Due to database design principles the source concept definition may be not a trivial task. Sometimes source_code and source_code_descrition may be only defined as a concatenation of different dependent variables or fields (Table 2).
+Due to database design principles the source concept definition may not be trivial. Sometimes source_code and source_code_descrition may be only defined as a concatenation of different dependent variables or fields (Table 2).
 </p>
 <p>
 <strong>Table 2 - PH source terms representation examples</strong>
@@ -288,7 +288,7 @@ Due to database design principles the source concept definition may be not a tri
 
 
 <p>
-The Medical Dictionary for Regulatory Activities (<a href="https://www.meddra.org/">MedDRA</a>), hierarchically structured and licensed vocabulary, is also used in many sources. The structure of the vocabulary predisposes to only a limited number of codes to be exactly used in the RWD.
+The Medical Dictionary for Regulatory Activities (<a href="https://www.meddra.org/">MedDRA</a>), hierarchically structured and licensed vocabulary, is also used in many sources. The structure of the vocabulary predisposes to only a limited number of codes to be exactly used in real-world databases (RWD), like registries.
 </p>
 <p>
 We analyzed the MedDRA terminology, its utilization and cross vocabulary relationships based on <a href="https://www.meddra.org/news-and-events/news/snomed-ct-meddra-mappings-are-now-available">SNOMED-MedDRA initiative</a> mappings and mappings built during the current project. The mappings and MedDRA PH terms usage in the RWD are shown in the <a href="https://github.com/OHDSI/ETL--PulmonaryHypertensionRegistries/wiki/PH-terminology-and-its-mapping-to-Standard-vocabulary#appendix-2---meddra-ph-codes-and-mapping-to-omop-standard-terms">Appendix 2</a>.
@@ -297,7 +297,7 @@ We analyzed the MedDRA terminology, its utilization and cross vocabulary relatio
 Based on our experience, not the entire collection of the MedDRA terms is used in the RWD (we found that it is only about ~28% (15/54) of codes). Outstanding codes are mapped to the SNOMED terms, mostly to the Pulmonary Hypertension axis. However, 15% (8/54) of MedDRA terms are not related to that. Only 11 codes of SNOMED were used to cover 31 MedDRA terms.
 </p>
 <p>
-Such peculiarities are important to be mentioned as they reflect internal discrepancies between classification systems. Such differences determine the need to build the concept sets based on specific terms rather than rely on conflicting hierarchies of different classification systems.
+Such peculiarities are important to be mentioned as they reflect internal discrepancies between classification systems. Such differences determine the need to build the <a href="https://ohdsi.github.io/TheBookOfOhdsi/Cohorts.html#conceptSets">concept sets</a> based on specific terms rather than to rely on conflicting hierarchies of different classification systems.
 </p>
 <h1>Data representation in Electronic Health Records (EHR)</h1>
 
@@ -318,16 +318,14 @@ Currently a variety of ICD versions, both chronological and regional, are <a hre
 
 
 <p>
-The Systematized Nomenclature of Medicine clinical terms (<a href="https://www.snomed.org/">SNOMED CT</a>) is a an OMOP CDM standard to track the condition dynamics. SNOMED terminology has a very explicit set of pre-coordinated concepts covering PH condition and its subtypes.
+The Systematized Nomenclature of Medicine clinical terms (<a href="https://www.snomed.org/">SNOMED CT</a>) is an OMOP CDM standard to track the condition dynamics. SNOMED terminology has a very explicit set of <a href="https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling">pre-coordinated</a> concepts covering PH condition and its subtypes.
 </p>
 <p>
-At glance, SNOMED and other PH terminologies have almost an identical set of concepts and attributes to address the diagnosis subtypes. But in fact the classification principles and, therefore, the hierarchical relationships between concepts make full matching impossible. Distinct SNOMED codes may be the ancestors for codes coming from distinct ancestry groups in other terminologies. Such discrepancies do not make any of the terminology improper, but reflect the differences in their origination and, therefore, require special methods of its utilization and analysis.
+At glance, SNOMED and other PH terminologies, like ICD,  have almost an identical set of concepts and attributes to address the diagnosis subtypes; however, in fact the classification principles and, therefore, the hierarchical relationships between concepts make full matching impossible. Distinct SNOMED codes may be the ancestors for codes coming from distinct ancestry groups in other terminologies. Such discrepancies do not make any of the terminology improper, but reflect the differences in their origination and, therefore, require special methods of its utilization and analysis.
 </p>
 <p>
 The example of “Pulmonary hypertension due to interstitial lung disease” ancestry is shown on Figure 1.
 </p>
-[[images/ph_due_to_interstitial_lung_disease.jpg]]
-
 <p>
 <strong>Figure 1 - “Pulmonary hypertension due to interstitial lung disease” concept and its hierarchical representation in SNOMED</strong>
 </p>
@@ -335,7 +333,7 @@ The example of “Pulmonary hypertension due to interstitial lung disease” anc
 
 
 <p>
-We’ve figured out that in some cases, PH registry sources give more detailed diagnosis compared to Standard vocabulary. The SNOMED terminology, being the OMOP Standard, is still an acceptable option to represent the semantics of these source codes. Even if pre-coordinated terms are missing, the information still can be preserved in the post-coordinated way as 1-to-many mapping (table 3, row 1).
+We’ve figured out that in some cases, PH registries provide detailed information on PH diagnosis that is not captured in the Standard vocabulary. The SNOMED terminology, being the OMOP Standard, is still an acceptable option to represent the semantics of these source codes. Even if <a href="https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling">pre-coordinated</a> terms are missing, the information still can be preserved in the <a href="https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling">post-coordinated</a> way as 1-to-many mapping (table 3, row 1).
 </p>
 <p>
 Only a little number of source codes requires new concept creation to reflect their full granularity. They have some overlapping features such as “and/or” discriminator in their names, a well known data standards naming issue. The codes we recommend to be created as the OMOP Extension terms:
@@ -350,7 +348,7 @@ Only a little number of source codes requires new concept creation to reflect th
 </li>
 </ul>
 <p>
-The SNOMED is the constantly evolving terminology with active collaborators ready to create new concepts based on the users demand. Thus, we expect that new revisions of WSCC will be covered by the SNOMED soon.
+The SNOMED is the constantly evolving terminology with active collaborators ready to create new concepts based on the users’ demand. Thus, we expect that new revisions of WSCC will be covered by the SNOMED soon.
 </p>
 <p>
 <strong>Table 3 - Source PH terms to SNOMED mapping</strong>
@@ -442,17 +440,17 @@ The SNOMED is the constantly evolving terminology with active collaborators read
 
 
 <p>
-The coverage of the PH terms, used in the variety of the sources, by the OMOP Standard vocabulary is around 80% (1-to-1 match). The remaining terms can be mapped in 1-to-many fashion that doesn’t substantially affect cohort building in OMOP. The coverage still may be improved, by creating new concepts and/or using data modeling strategies as:
+The coverage of the PH terms, used in the variety of the sources, by the OMOP Standard vocabulary is around 80% (1-to-1 match). The remaining terms can be mapped in 1-to-many fashion that doesn’t substantially affect cohort building in OMOP CDM. The coverage may be further improved by creating new concepts and/or using mapping strategies as:
 </p>
 <ul>
 
-<li>Post-coordination of several Standard terms to be picked using the “at the same day” criterion in cohorts.
+<li><a href="https://github.com/OHDSI/Vocabulary-v5.0/wiki/Pre--and-Post-coordination-Modeling">Post-coordination</a> of several standard terms to be picked using the “at the same day” criterion in cohorts.
 
 <li>Introduction of relationships between database entities (fact_relationship or modifier of event such as meas_event_field_concept_id and obs_event_field_concept_id fields).
 </li>
 </ul>
 <p>
-In order to store the grouping variable originating from the source (e.gWHO Classification) we may recommend to map the source terms to the measurement_concept_id and specific value_as_concept_id in the LOINC vocabulary (Table 4). The approach still has some limitations as LOINC terms are identical to WHO Classification only, but it’s still a powerful method to ease the querying of patients.
+In order to store the grouping variable originating from the source (e.g. WHO Classification) we may recommend to map the source terms to the measurement_concept_id and specific value_as_concept_id in the<a href="https://loinc.org/"> LOINC vocabulary</a> (Table 4). The approach still has some limitations as LOINC terms are identical to WHO Classification only and don’t support any other classifications, but it’s still a powerful method to ease the querying of patients.
 </p>
 <p>
 <strong>Table 4 - LOINC terms to be used for mapping of PH grouping variables</strong>
@@ -561,7 +559,7 @@ In order to store the grouping variable originating from the source (e.gWHO Clas
 <p>
 <strong>OR</strong>
 <p>
-new concept to be added
+new concept : Drug or toxin induced pulmonary arterial hypertension	OMOP5160885 OMOP Extension
    </td>
   </tr>
   <tr>
@@ -577,7 +575,7 @@ new concept to be added
 <p>
 <strong>OR</strong>
 <p>
-new concept to be added
+new concept: Drug or toxin induced pulmonary arterial hypertension	OMOP5160885 OMOP Extension
    </td>
   </tr>
   <tr>
@@ -627,7 +625,7 @@ new concept to be added
 <p>
 <strong>OR</strong>
 <p>
-new concept to be added
+new concept to be added on demand
    </td>
   </tr>
   <tr>
@@ -679,17 +677,21 @@ new concept to be added
   <tr>
    <td>2.1 PH due to heart failure with preserved LVEF
    </td>
-   <td colspan="2" >Not covered by SNOMED
+   <td>697926000
    </td>
-   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/44783641">Pulmonary hypertension due to diastolic systemic ventricular dysfunction</a>
+   </td>
+   <td>
    </td>
   </tr>
   <tr>
    <td>2.2 PH due to heart failure with reduced LVEF
    </td>
-   <td colspan="2" >Not covered by SNOMED
+   <td>	697925001	
    </td>
-   <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
+   <td>Pulmonary hypertension due to systolic systemic ventricular dysfunction
+   </td>
+   <td>
    </td>
   </tr>
   <tr>
@@ -711,7 +713,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td><strong>3 PH due to lung disease and/or hypox</strong>ia
+   <td><strong>3 PH due to lung disease and</strong>/<strong>or hypox</strong>ia
    </td>
    <td>	697910001	
    </td>
@@ -723,7 +725,9 @@ new concept to be added
   <tr>
    <td>3.1 Obstructive lung disease
    </td>
-   <td colspan="2" >Not covered by SNOMED
+   <td>OMOP5160883
+   </td>
+   <td>Pulmonary hypertension due to lung disease
    </td>
    <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
    </td>
@@ -731,7 +735,9 @@ new concept to be added
   <tr>
    <td>3.2 Restrictive lung disease
    </td>
-   <td colspan="2" >Not covered by SNOMED
+   <td>OMOP5160883
+   </td>
+   <td>Pulmonary hypertension due to lung disease
    </td>
    <td>May be stored in OMOP as hierarchical parent + separate record in Condition/Observation
    </td>
@@ -749,7 +755,9 @@ new concept to be added
   <tr>
    <td>3.4 Hypoxia without lung disease
    </td>
-   <td colspan="2" >Not covered by SNOMED
+   <td>OMOP5160884
+   </td>
+   <td>Pulmonary hypertension due to hypoxia
    </td>
    <td>To be stored as hierarchical parent
    </td>
@@ -834,18 +842,17 @@ new concept to be added
 <h2>Appendix 2 - MedDRA PH codes and mapping to OMOP Standard terms</h2>
 
 
+<p>
+* - MedDRA codes and concept classes are not shown here due to the license restrictions (<a href="https://www.meddra.org/subscription/process">link</a>).
+</p>
 
 <table>
   <tr>
-   <td><strong>MedDRA code</strong>
-   </td>
    <td><strong>MedDRA description</strong>
    </td>
-   <td><strong>MedDRA class</strong>
+   <td><strong>Concept code</strong>
    </td>
-   <td><strong>SNOMED code</strong>
-   </td>
-   <td><strong>SNOMED description</strong>
+   <td><strong>Concept name</strong>
    </td>
    <td><strong>PH branch in SNOMED</strong>
    </td>
@@ -853,12 +860,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10037402
-   </td>
    <td>Pulmonary hypertension aggravated
    </td>
-   <td>LLT
-   </td>
    <td>10964002
    </td>
    <td>Progressive pulmonary hypertension
@@ -869,12 +872,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10048383
-   </td>
    <td>Hypertension pulmonary aggravated
    </td>
-   <td>LLT
-   </td>
    <td>10964002
    </td>
    <td>Progressive pulmonary hypertension
@@ -885,11 +884,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10064911
-   </td>
    <td>Pulmonary arterial hypertension
-   </td>
-   <td>PT
    </td>
    <td>11399002
    </td>
@@ -901,12 +896,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10077729
-   </td>
    <td>Pulmonary arterial hypertension WHO functional class III
    </td>
-   <td>LLT
-   </td>
    <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
@@ -917,12 +908,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10077730
-   </td>
    <td>Pulmonary arterial hypertension WHO functional class IV
    </td>
-   <td>LLT
-   </td>
    <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
@@ -933,28 +920,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10077732
-   </td>
-   <td>Pulmonary hypertension WHO functional class II
-   </td>
-   <td>LLT
-   </td>
-   <td>11399002
-   </td>
-   <td>Pulmonary arterial hypertension
-   </td>
-   <td>+
-   </td>
-   <td>+
-   </td>
-  </tr>
-  <tr>
-   <td>10077739
-   </td>
    <td>Pulmonary arterial hypertension WHO functional class I
    </td>
-   <td>LLT
-   </td>
    <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
@@ -965,12 +932,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10077740
-   </td>
    <td>Pulmonary arterial hypertension WHO functional class II
    </td>
-   <td>LLT
-   </td>
    <td>11399002
    </td>
    <td>Pulmonary arterial hypertension
@@ -981,107 +944,19 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10020787
-   </td>
-   <td>Hypertension pulmonary
-   </td>
-   <td>LLT
-   </td>
-   <td>70995007
-   </td>
-   <td>Pulmonary hypertension
-   </td>
-   <td>+
-   </td>
-   <td>+
-   </td>
-  </tr>
-  <tr>
-   <td>10037400
-   </td>
-   <td>Pulmonary hypertension
-   </td>
-   <td>PT
-   </td>
-   <td>70995007
-   </td>
-   <td>Pulmonary hypertension
-   </td>
-   <td>+
-   </td>
-   <td>+
-   </td>
-  </tr>
-  <tr>
-   <td>10037403
-   </td>
-   <td>Pulmonary hypertension NOS
-   </td>
-   <td>LLT
-   </td>
-   <td>70995007
-   </td>
-   <td>Pulmonary hypertension
-   </td>
-   <td>+
-   </td>
-   <td>+
-   </td>
-  </tr>
-  <tr>
-   <td>10037404
-   </td>
-   <td>Pulmonary hypertension NOS aggravated
-   </td>
-   <td>LLT
-   </td>
-   <td>70995007
-   </td>
-   <td>Pulmonary hypertension
-   </td>
-   <td>+
-   </td>
-   <td>+
-   </td>
-  </tr>
-  <tr>
-   <td>10077731
-   </td>
-   <td>Pulmonary hypertension WHO functional class I
-   </td>
-   <td>LLT
-   </td>
-   <td>70995007
-   </td>
-   <td>Pulmonary hypertension
-   </td>
-   <td>+
-   </td>
-   <td>+
-   </td>
-  </tr>
-  <tr>
-   <td>10077733
-   </td>
-   <td>Pulmonary hypertension WHO functional class III
-   </td>
-   <td>LLT
-   </td>
-   <td>70995007
-   </td>
-   <td>Pulmonary hypertension
-   </td>
-   <td>+
-   </td>
-   <td>+
-   </td>
-  </tr>
-  <tr>
-   <td>10077734
-   </td>
    <td>Pulmonary hypertension WHO functional class IV
    </td>
-   <td>LLT
+   <td>70995007
+   </td>
+   <td>Pulmonary hypertension
+   </td>
+   <td>+
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary hypertension WHO functional class III
    </td>
    <td>70995007
    </td>
@@ -1093,12 +968,80 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10037406
+   <td>Pulmonary hypertension WHO functional class II
    </td>
+   <td>70995007
+   </td>
+   <td>Pulmonary hypertension
+   </td>
+   <td>+
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary hypertension WHO functional class I
+   </td>
+   <td>70995007
+   </td>
+   <td>Pulmonary hypertension
+   </td>
+   <td>+
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Hypertension pulmonary
+   </td>
+   <td>70995007
+   </td>
+   <td>Pulmonary hypertension
+   </td>
+   <td>+
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary hypertension
+   </td>
+   <td>70995007
+   </td>
+   <td>Pulmonary hypertension
+   </td>
+   <td>+
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary hypertension NOS
+   </td>
+   <td>70995007
+   </td>
+   <td>Pulmonary hypertension
+   </td>
+   <td>+
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary hypertension NOS aggravated
+   </td>
+   <td>70995007
+   </td>
+   <td>Pulmonary hypertension
+   </td>
+   <td>+
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
    <td>Pulmonary hypertension secondary
    </td>
-   <td>LLT
-   </td>
    <td>88223008
    </td>
    <td>Secondary pulmonary hypertension
@@ -1109,12 +1052,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10074272
-   </td>
    <td>Secondary pulmonary arterial hypertension
    </td>
-   <td>LLT
-   </td>
    <td>88223008
    </td>
    <td>Secondary pulmonary hypertension
@@ -1125,11 +1064,19 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10053592
-   </td>
    <td>Newborn persistent pulmonary hypertension
    </td>
-   <td>PT
+   <td>233815004
+   </td>
+   <td>Persistent pulmonary hypertension of the newborn
+   </td>
+   <td>+
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Persistent pulmonary hypertension of the newborn
    </td>
    <td>233815004
    </td>
@@ -1141,27 +1088,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10082195
-   </td>
-   <td>Persistent pulmonary hypertension of the newborn
-   </td>
-   <td>LLT
-   </td>
-   <td>233815004
-   </td>
-   <td>Persistent pulmonary hypertension of the newborn
-   </td>
-   <td>+
-   </td>
-   <td>+
-   </td>
-  </tr>
-  <tr>
-   <td>10068739
-   </td>
    <td>Chronic thromboembolic pulmonary hypertension
-   </td>
-   <td>LLT
    </td>
    <td>233947005
    </td>
@@ -1173,12 +1100,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10068740
-   </td>
    <td>CTEPH
    </td>
-   <td>LLT
-   </td>
    <td>233947005
    </td>
    <td>Chronic thromboembolic pulmonary hypertension
@@ -1189,11 +1112,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10067281
-   </td>
    <td>Portopulmonary hypertension
-   </td>
-   <td>PT
    </td>
    <td>445237003
    </td>
@@ -1205,11 +1124,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10058554
-   </td>
    <td>Eisenmenger's syndrome
-   </td>
-   <td>LLT
    </td>
    <td>445928005
    </td>
@@ -1221,12 +1136,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10064910
-   </td>
    <td>Familial (FPAH)
    </td>
-   <td>LLT
-   </td>
    <td>697897003
    </td>
    <td>Heritable pulmonary arterial hypertension
@@ -1237,12 +1148,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10065152
-   </td>
    <td>Familial pulmonary arterial hypertension
    </td>
-   <td>LLT
-   </td>
    <td>697897003
    </td>
    <td>Heritable pulmonary arterial hypertension
@@ -1253,12 +1160,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10036727
-   </td>
    <td>Primary pulmonary hypertension
    </td>
-   <td>LLT
-   </td>
    <td>697898008
    </td>
    <td>Idiopathic pulmonary arterial hypertension
@@ -1269,12 +1172,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10037405
-   </td>
    <td>Pulmonary hypertension primary
    </td>
-   <td>LLT
-   </td>
    <td>697898008
    </td>
    <td>Idiopathic pulmonary arterial hypertension
@@ -1285,11 +1184,19 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10064909
-   </td>
    <td>Idiopathic (IPAH)
    </td>
-   <td>LLT
+   <td>697898008
+   </td>
+   <td>Idiopathic pulmonary arterial hypertension
+   </td>
+   <td>+
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Idiopathic pulmonary arterial hypertension
    </td>
    <td>697898008
    </td>
@@ -1301,28 +1208,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10065151
-   </td>
-   <td>Idiopathic pulmonary arterial hypertension
-   </td>
-   <td>LLT
-   </td>
-   <td>697898008
-   </td>
-   <td>Idiopathic pulmonary arterial hypertension
-   </td>
-   <td>+
-   </td>
-   <td>+
-   </td>
-  </tr>
-  <tr>
-   <td>10064908
-   </td>
    <td>Associated with (APAH)
    </td>
-   <td>LLT
-   </td>
    <td>697902002
    </td>
    <td>Associated pulmonary arterial hypertension
@@ -1333,12 +1220,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10065150
-   </td>
    <td>Associated with pulmonary arterial hypertension
    </td>
-   <td>LLT
-   </td>
    <td>697902002
    </td>
    <td>Associated pulmonary arterial hypertension
@@ -1349,11 +1232,103 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10000697
+   <td>Pulmonary arterial hypertension WHO functional class I
    </td>
+   <td>OMOP5160879
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/715985">Pulmonary hypertension WHO (World Health Organization) functional class: I</a>
+   </td>
+   <td>
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary arterial hypertension WHO functional class II
+   </td>
+   <td>OMOP5160880
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/715986">Pulmonary hypertension WHO (World Health Organization) functional class: II</a>
+   </td>
+   <td>
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary arterial hypertension WHO functional class III
+   </td>
+   <td>OMOP5160881
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/715987">Pulmonary hypertension WHO (World Health Organization) functional class: III</a>
+   </td>
+   <td>
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary arterial hypertension WHO functional class IV
+   </td>
+   <td>OMOP5160882
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/715988">Pulmonary hypertension WHO (World Health Organization) functional class: IV</a>
+   </td>
+   <td>
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary hypertension WHO functional class I
+   </td>
+   <td>OMOP5160879
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/715985">Pulmonary hypertension WHO (World Health Organization) functional class: I</a>
+   </td>
+   <td>
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary hypertension WHO functional class II
+   </td>
+   <td>OMOP5160880
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/715986">Pulmonary hypertension WHO (World Health Organization) functional class: II</a>
+   </td>
+   <td>
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary hypertension WHO functional class III
+   </td>
+   <td>OMOP5160881
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/715987">Pulmonary hypertension WHO (World Health Organization) functional class: III</a>
+   </td>
+   <td>
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
+   <td>Pulmonary hypertension WHO functional class IV
+   </td>
+   <td>OMOP5160882
+   </td>
+   <td><a href="https://athena.ohdsi.org/search-terms/terms/715988">Pulmonary hypertension WHO (World Health Organization) functional class: IV</a>
+   </td>
+   <td>
+   </td>
+   <td>+
+   </td>
+  </tr>
+  <tr>
    <td>Acute cor pulmonale
-   </td>
-   <td>LLT
    </td>
    <td>49584005
    </td>
@@ -1365,12 +1340,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10010969
-   </td>
    <td>Cor pulmonale acute
    </td>
-   <td>PT
-   </td>
    <td>49584005
    </td>
    <td>Acute cor pulmonale
@@ -1381,11 +1352,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10008851
-   </td>
    <td>Chronic cor pulmonale
-   </td>
-   <td>LLT
    </td>
    <td>79955004
    </td>
@@ -1397,12 +1364,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10010970
-   </td>
    <td>Cor pulmonale chronic
    </td>
-   <td>PT
-   </td>
    <td>79955004
    </td>
    <td>Chronic cor pulmonale
@@ -1413,11 +1376,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10010968
-   </td>
    <td>Cor pulmonale
-   </td>
-   <td>PT
    </td>
    <td>83291003
    </td>
@@ -1429,11 +1388,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10009112
-   </td>
    <td>Chronic pulmonary heart disease
-   </td>
-   <td>LLT
    </td>
    <td>87837008
    </td>
@@ -1445,12 +1400,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10009113
-   </td>
    <td>Chronic pulmonary heart disease unspecified
    </td>
-   <td>LLT
-   </td>
    <td>87837008
    </td>
    <td>Chronic pulmonary heart disease
@@ -1461,11 +1412,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10076605
-   </td>
    <td>Right-to-left cardiac shunt
-   </td>
-   <td>PT
    </td>
    <td>441826000
    </td>
@@ -1477,11 +1424,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10001026
-   </td>
    <td>Acute pulmonary heart disease
-   </td>
-   <td>LLT
    </td>
    <td>67189007
    </td>
@@ -1493,11 +1436,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10009114
-   </td>
    <td>Chronic pulmonary heart disease, unspecified
-   </td>
-   <td>LLT
    </td>
    <td>87837008
    </td>
@@ -1509,11 +1448,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10010971
-   </td>
    <td>Cor pulmonale NOS
-   </td>
-   <td>LLT
    </td>
    <td>83291003
    </td>
@@ -1525,12 +1460,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10013106
-   </td>
    <td>Disease heart pulmonary
    </td>
-   <td>LLT
-   </td>
    <td>274096000
    </td>
    <td>Pulmonary heart disease
@@ -1541,12 +1472,8 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10019275
-   </td>
    <td>Heart disease pulmonary
    </td>
-   <td>LLT
-   </td>
    <td>274096000
    </td>
    <td>Pulmonary heart disease
@@ -1557,11 +1484,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10037401
-   </td>
    <td>Pulmonary hypertensions
-   </td>
-   <td>HLT
    </td>
    <td>70995007
    </td>
@@ -1573,11 +1496,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10050701
-   </td>
    <td>Congenital pulmonary hypertension
-   </td>
-   <td>PT
    </td>
    <td>	697897003
    </td>
@@ -1589,11 +1508,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10063561
-   </td>
    <td>Pulmonary artery wall hypertrophy
-   </td>
-   <td>PT
    </td>
    <td>251039005
    </td>
@@ -1605,11 +1520,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10068726
-   </td>
    <td>Pulmonary hypertensive crisis
-   </td>
-   <td>PT
    </td>
    <td>11399002
    </td>
@@ -1621,11 +1532,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10074301
-   </td>
    <td>Right ventricular hypertension
-   </td>
-   <td>PT
    </td>
    <td>	461321006
    </td>
@@ -1637,11 +1544,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10076613
-   </td>
    <td>Right-to-left atrial shunt
-   </td>
-   <td>LLT
    </td>
    <td>	441826000
    </td>
@@ -1653,11 +1556,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10076614
-   </td>
    <td>Right-to-left ventricular shunt
-   </td>
-   <td>LLT
    </td>
    <td>441826000
    </td>
@@ -1669,11 +1568,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10077023
-   </td>
    <td>Alveolar capillary dysplasia
-   </td>
-   <td>PT
    </td>
    <td>708028001
    </td>
@@ -1685,11 +1580,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10082615
-   </td>
    <td>Coronary sinus dilatation
-   </td>
-   <td>PT
    </td>
    <td>253323000
    </td>
@@ -1701,11 +1592,7 @@ new concept to be added
    </td>
   </tr>
   <tr>
-   <td>10083882
-   </td>
    <td>Alveolar capillary dysplasia with misalignment of pulmonary veins
-   </td>
-   <td>LLT
    </td>
    <td>	447275002
    </td>
